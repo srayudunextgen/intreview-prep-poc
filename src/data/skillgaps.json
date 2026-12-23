@@ -1,0 +1,9 @@
+{
+  "studentId": "stu-1",
+  "needsWork": ["DBMS", "Spoken structure"],
+  "dailyPath": [
+    { "day": "Today", "task": "Five DBMS MCQs, then read each explanation." },
+    { "day": "Tomorrow", "task": "One HR answer out loud, then rewrite the first sentence." },
+    { "day": "This week", "task": "One coding problem: write the approach before the code." }
+  ]
+}

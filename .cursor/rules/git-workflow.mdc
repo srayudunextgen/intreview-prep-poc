@@ -1,0 +1,50 @@
+---
+description: Commit, branch, and push workflow for this repo
+alwaysApply: true
+---
+
+# Git workflow
+
+## When to commit or push
+
+- Only commit when the user explicitly asks.
+- Only stage files related to the current task. Never commit `.env`, credentials, or other secrets.
+- Do not push unless the user explicitly asks.
+- If there is nothing to commit, do not create an empty commit.
+
+## Before branching or pushing to main
+
+When asked to commit or push and the current branch is `main` (or the work is about to be published):
+
+1. Ask first whether to create a feature/fix branch and push that, **or** commit and push directly to `main`.
+2. Do not create a new branch or push to `main` until the user chooses.
+3. Exception: if the user already said clearly (for example "push to main" or "create a branch named …"), follow that without re-asking.
+
+## Branch naming
+
+- Never put `cursor`, `agent`, `composer`, or similar tool names in the branch name.
+- Use conventional prefixes and a short kebab-case description: `feature/…`, `fix/…`, `chore/…`, `docs/…`, `refactor/…`.
+- Examples: `chore/add-project-rules`, `fix/interview-token-expiry`.
+
+## Commit messages
+
+- Concise, why-focused, 1–2 sentences. Match repo style when visible in `git log`.
+- Prefer conventional tone: `fix: …`, `feat: …`, `chore: …` when it fits.
+- Do not amend unless the user asked and the usual amend conditions are met.
+- Do not force-push `main`/`master`. Never skip hooks unless the user explicitly asks.
+
+## Known `git commit` failure on this machine
+
+System Git is **2.25.1** (`/usr/bin/git`) and does **not** support `git commit --trailer`. The commit helper often injects `--trailer`, so `git commit -m` / `-F` fails with `error: unknown option 'trailer'`. Do not retry those forms after that error.
+
+Preferred commit path after staging:
+
+```bash
+TREE=$(git write-tree)
+PARENT=$(git rev-parse HEAD)
+COMMIT=$(printf '%s\n' "Your concise commit message." | git commit-tree "$TREE" -p "$PARENT")
+git update-ref HEAD "$COMMIT"
+git status
+```
+
+Set `GIT_AUTHOR_*` and `GIT_COMMITTER_*` as required by the git-author rule. For an initial commit with no parent, omit `-p "$PARENT"`.

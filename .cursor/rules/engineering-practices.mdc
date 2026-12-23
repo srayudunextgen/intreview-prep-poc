@@ -1,0 +1,30 @@
+---
+description: Scope, secrets, and verification practices for this interview-prep POC
+alwaysApply: true
+---
+
+# Engineering practices
+
+## Scope
+
+Unless the user explicitly asks for broader work:
+
+- Change only files required for the requested task.
+- Do not invent product architecture, extra screens, or sibling-repo copies unless asked.
+- Prefer existing patterns once they exist in this repo. Do not add libraries unless they are needed.
+- Do not create, modify, or add tests unless the user explicitly asks.
+
+## Secrets and env files
+
+- Never commit real `.env` files, API keys, tokens, or credentials.
+- Keep `.env.example` (or equivalent) in sync when adding env-backed settings.
+- Never overwrite existing local `.env` values. For new keys only, copy the placeholder from the example file.
+- Do not copy production env files, credentials, or user data from sibling projects (`zenovia`, `Zenovia-Mini`, or others).
+
+## Web UI verification
+
+When implementing or fixing UI, layout, styling, routing, client state, or rendered data:
+
+- Verify the changed flow in the browser end to end, including related routes that share the same state.
+- Check empty and error states the change can affect.
+- If browser tools are unavailable, use the closest substitute and say what could not be verified.

@@ -1,0 +1,58 @@
+[
+ {
+  "shape": "Bento Grid",
+  "theme": "brand",
+  "axes": "light/display-condensed/cool",
+  "hero": "Counter",
+  "nav": "floating pill",
+  "footer": "mast",
+  "imagery": "screenshots 6 (capture.mjs) · product sample in hero",
+  "photos": [],
+  "entry": "landing",
+  "fingerprint": "bento-counter-pill-mast-product",
+  "sections": [
+   "hero",
+   "bento",
+   "week",
+   "close",
+   "footer"
+  ],
+  "signature": "the train-speed question answered in the hero",
+  "waived": [
+   "42"
+  ],
+  "prompt": "college students and teachers try a calm interview practice question then log in",
+  "date": "2026-12-23",
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page"
+ },
+ {
+  "shape": "Workbench",
+  "theme": "Piste",
+  "axes": "light/display-condensed/cool",
+  "hero": "Stage",
+  "nav": "masthead",
+  "footer": "statement",
+  "imagery": "product sample in hero and later screens",
+  "photos": [],
+  "entry": "landing",
+  "fingerprint": "workbench-stage-masthead-statement-product",
+  "sections": [
+   "hero",
+   "showcase",
+   "split",
+   "pair",
+   "table",
+   "close",
+   "footer"
+  ],
+  "signature": "one aptitude question answered in the hero",
+  "waived": [
+   "42"
+  ],
+  "prompt": "CampusInterviewPrep frontend demo for students and teachers",
+  "date": "2026-12-23",
+  "mode": "build"
+ }
+]

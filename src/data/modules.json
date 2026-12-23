@@ -1,0 +1,16 @@
+[
+  {
+    "id": "mod-1",
+    "title": "Aptitude warm-up",
+    "group": "CSE-A",
+    "questionIds": ["q-apt-1", "q-apt-2", "q-apt-3"],
+    "due": "This week"
+  },
+  {
+    "id": "mod-2",
+    "title": "Core CS refresh",
+    "group": "CSE-A",
+    "questionIds": ["q-tech-3", "q-tech-4", "q-tech-7"],
+    "due": "Next week"
+  }
+]

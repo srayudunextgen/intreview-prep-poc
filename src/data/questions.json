@@ -1,0 +1,156 @@
+[
+  {
+    "id": "q-apt-1",
+    "type": "aptitude",
+    "category": "Quantitative",
+    "difficulty": "Beginner",
+    "prompt": "A train covers 180 km in 3 hours. What is its average speed?",
+    "options": ["40 km/h", "60 km/h", "90 km/h", "120 km/h"],
+    "answer": 1,
+    "explanation": "Average speed is distance divided by time: 180 / 3 = 60 km/h."
+  },
+  {
+    "id": "q-apt-2",
+    "type": "aptitude",
+    "category": "Logical",
+    "difficulty": "Intermediate",
+    "prompt": "Find the next number: 2, 6, 12, 20, 30, ?",
+    "options": ["36", "40", "42", "44"],
+    "answer": 2,
+    "explanation": "The gaps grow by 2 each time: +4, +6, +8, +10, so +12 gives 42."
+  },
+  {
+    "id": "q-apt-3",
+    "type": "aptitude",
+    "category": "Verbal",
+    "difficulty": "Beginner",
+    "prompt": "Choose the word closest in meaning to “brief”.",
+    "options": ["Lengthy", "Short", "Harsh", "Vague"],
+    "answer": 1,
+    "explanation": "Brief means short in time or length."
+  },
+  {
+    "id": "q-tech-1",
+    "type": "technical",
+    "category": "Python",
+    "difficulty": "Beginner",
+    "prompt": "What does list.append(x) do in Python?",
+    "options": ["Adds x at the start", "Adds x at the end", "Removes x", "Sorts the list"],
+    "answer": 1,
+    "explanation": "append adds one item to the end of the list."
+  },
+  {
+    "id": "q-tech-2",
+    "type": "technical",
+    "category": "Java",
+    "difficulty": "Intermediate",
+    "prompt": "Which keyword is used to inherit a class in Java?",
+    "options": ["implements", "extends", "inherits", "super"],
+    "answer": 1,
+    "explanation": "A class uses extends to inherit another class. implements is for interfaces."
+  },
+  {
+    "id": "q-tech-3",
+    "type": "technical",
+    "category": "DBMS",
+    "difficulty": "Intermediate",
+    "prompt": "Which normal form removes partial dependency?",
+    "options": ["1NF", "2NF", "3NF", "BCNF"],
+    "answer": 1,
+    "explanation": "Second normal form removes partial dependency on a composite key."
+  },
+  {
+    "id": "q-tech-4",
+    "type": "technical",
+    "category": "OS",
+    "difficulty": "Explorer",
+    "prompt": "What is a deadlock?",
+    "options": ["A crashed process", "Two processes waiting forever on each other", "A full disk", "A syntax error"],
+    "answer": 1,
+    "explanation": "Deadlock is a cycle of waiting: each process holds a resource the other needs."
+  },
+  {
+    "id": "q-tech-5",
+    "type": "technical",
+    "category": "C",
+    "difficulty": "Beginner",
+    "prompt": "Which symbol is used to get the address of a variable in C?",
+    "options": ["*", "&", "%", "#"],
+    "answer": 1,
+    "explanation": "& is the address-of operator. * dereferences a pointer."
+  },
+  {
+    "id": "q-tech-6",
+    "type": "technical",
+    "category": "CN",
+    "difficulty": "Intermediate",
+    "prompt": "Which protocol is used to translate domain names to IP addresses?",
+    "options": ["HTTP", "FTP", "DNS", "SMTP"],
+    "answer": 2,
+    "explanation": "DNS maps names such as example.com to IP addresses."
+  },
+  {
+    "id": "q-tech-7",
+    "type": "technical",
+    "category": "DSA",
+    "difficulty": "Explorer",
+    "prompt": "What is the average time to search in a balanced binary search tree?",
+    "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+    "answer": 1,
+    "explanation": "Each comparison discards about half the remaining nodes, so search is O(log n)."
+  },
+  {
+    "id": "q-hr-1",
+    "type": "hr",
+    "category": "Behavioural",
+    "difficulty": "Beginner",
+    "prompt": "Tell me about a time you worked with a difficult teammate.",
+    "options": [],
+    "answer": null,
+    "explanation": "Name the situation, the action you took, and what you learned. Keep it calm and specific."
+  },
+  {
+    "id": "q-code-1",
+    "type": "coding",
+    "category": "DSA",
+    "difficulty": "Beginner",
+    "prompt": "Return the largest number in a list.",
+    "sampleIn": "[3, 9, 2, 9]",
+    "sampleOut": "9",
+    "approach": "Walk the list once and keep the largest value seen so far.",
+    "solution": "function maxOf(nums) {\n  let best = nums[0];\n  for (const n of nums) if (n > best) best = n;\n  return best;\n}",
+    "explanation": "One pass is enough. You do not need to sort."
+  },
+  {
+    "id": "q-code-2",
+    "type": "coding",
+    "category": "DSA",
+    "difficulty": "Intermediate",
+    "prompt": "Check if a string is a palindrome, ignoring case.",
+    "sampleIn": "Level",
+    "sampleOut": "true",
+    "approach": "Compare characters from both ends after lowering the case.",
+    "solution": "function isPalindrome(s) {\n  const t = s.toLowerCase();\n  return t === [...t].reverse().join('');\n}",
+    "explanation": "A palindrome reads the same forwards and backwards."
+  },
+  {
+    "id": "q-gap-1",
+    "type": "baseline",
+    "category": "DBMS",
+    "difficulty": "Beginner",
+    "prompt": "A primary key must be…",
+    "options": ["Nullable", "Unique", "Always text", "Optional"],
+    "answer": 1,
+    "explanation": "A primary key uniquely identifies a row and cannot be null."
+  },
+  {
+    "id": "q-gap-2",
+    "type": "baseline",
+    "category": "Communication",
+    "difficulty": "Beginner",
+    "prompt": "In an interview, a clear answer usually starts with…",
+    "options": ["A long story", "The point, then a short example", "An apology", "A memorised paragraph"],
+    "answer": 1,
+    "explanation": "Lead with the point, then one example. That is easier to follow."
+  }
+]

@@ -1,0 +1,28 @@
+---
+description: Commit and push as babure only for this repo
+alwaysApply: true
+---
+
+# Git author for intreview-prep-poc
+
+All commits in this repository must be authored and committed as:
+
+- **Name:** `babure`
+- **Email:** `babureddys003@gmail.com`
+
+## Rules
+
+- Before committing, check the identity Git will use. If `user.name` / `user.email` are empty, Git falls back to the Mac account name, which on this machine is `Vamsi krishna Devalla`.
+- Prefer repo-local `user.name` / `user.email` matching the values above. Do not change global git config unless the user explicitly asks.
+- When using `git commit-tree` or any non-interactive commit path, set:
+
+  ```bash
+  GIT_AUTHOR_NAME=babure
+  GIT_AUTHOR_EMAIL=babureddys003@gmail.com
+  GIT_COMMITTER_NAME=babure
+  GIT_COMMITTER_EMAIL=babureddys003@gmail.com
+  ```
+
+- Do not use `Vamsi krishna Devalla`, another machine user, Cursor, Cursor Agent, or a different GitHub account as author or committer.
+- Never add `Co-authored-by:`, `Signed-off-by:` for Cursor, or similar trailers.
+- Push with credentials that can write to `origin` (`srayudunextgen/intreview-prep-poc`). If auth is another account or the push is rejected, stop and ask to fix Keychain or remote credentials before pushing.

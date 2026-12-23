@@ -1,0 +1,28 @@
+{
+  "scanned": "2026-12-23",
+  "findings": {
+    "fonts": "Barlow Condensed 800 + Barlow 400/500 (index.html Google Fonts; tokens.css --font-display/--font-body)",
+    "palette": "OKLCH Stillroom tokens: snow paper, ink, cobalt accent (src/styles/tokens.css :root)",
+    "motion": "CSS rise/fade/reveal, IntersectionObserver in Landing.jsx; prefers-reduced-motion in base.css",
+    "spacing": "custom scale --space-3xs to --space-4xl, section gaps, 64px gutters (tokens.css, base.css)",
+    "framework": "Vite 6 + React 19 + react-router-dom 7 (package.json)"
+  },
+  "preserve": [
+    "Stillroom name, mark, Barlow faces, cobalt on snow",
+    "headline Practice Interviews. Build Confidence.",
+    "lead No pressure. Just learning.",
+    "product screenshots and quiet-room photo",
+    "routes, logins, tabs, hero question handlers"
+  ],
+  "introduce": [
+    "Hallmark full redesign of /landing composition",
+    "kept brand scaffold"
+  ],
+  "signals": {
+    "designMd": false,
+    "brandSpec": false,
+    "inspoMcp": false,
+    "togetherApiKey": false,
+    "productUrl": "http://localhost:5173/landing"
+  }
+}
