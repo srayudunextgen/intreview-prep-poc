@@ -7,6 +7,7 @@ const links = [
   ["/assign-modules", "Assign", "assign"],
   ["/announcements", "Announcements", "announce"],
   ["/engagement", "Engagement", "engagement"],
+  ["/teacher-soft-skills", "Soft skills", "soft"],
   ["/teacher-resources", "Resources", "resources"],
 ];
 

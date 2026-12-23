@@ -15,6 +15,8 @@ import Resources from "./pages/student/Resources.jsx";
 import Results from "./pages/student/Results.jsx";
 import ResumeBuilder from "./pages/student/ResumeBuilder.jsx";
 import SkillGap from "./pages/student/SkillGap.jsx";
+import SoftSkills from "./pages/SoftSkills.jsx";
+import SoftSkillTest from "./pages/student/SoftSkillTest.jsx";
 import VoiceInterview from "./pages/student/VoiceInterview.jsx";
 import Announcements from "./pages/teacher/Announcements.jsx";
 import AssignModules from "./pages/teacher/AssignModules.jsx";
@@ -57,6 +59,9 @@ export default function App() {
         <Route path="/voice-interview" element={<VoiceInterview />} />
         <Route path="/resume-builder" element={<ResumeBuilder />} />
         <Route path="/skill-gap" element={<SkillGap />} />
+        <Route path="/soft-skills" element={<SoftSkills role="student" />} />
+        <Route path="/soft-skills/:id" element={<SoftSkillTest />} />
+        <Route path="/soft-skills/:id/test" element={<SoftSkillTest mode="test" />} />
         <Route path="/results" element={<Results />} />
         <Route path="/results/:id" element={<Results />} />
         <Route path="/resources" element={<Resources />} />
@@ -70,6 +75,7 @@ export default function App() {
         <Route path="/assign-modules" element={<AssignModules />} />
         <Route path="/announcements" element={<Announcements />} />
         <Route path="/engagement" element={<Engagement />} />
+        <Route path="/teacher-soft-skills" element={<SoftSkills role="teacher" />} />
         <Route path="/teacher-resources" element={<TeacherResources />} />
       </Route>
       <Route path="*" element={<NotFound />} />

@@ -1,0 +1,235 @@
+{
+  "roles": [
+    {
+      "id": "software",
+      "label": "Software developer",
+      "resume": "Name the language, one project you built, and the part you owned.",
+      "prepare": [
+        "Solve one DSA problem a day: restate the input, write a sample, then code.",
+        "Revise one core CS topic: DBMS, OS, or networks, and explain it in under a minute.",
+        "Prepare a two-minute project story: problem, your part, and the result."
+      ],
+      "rooms": [
+        ["/coding", "Open coding"],
+        ["/technical", "Open technical"],
+        ["/interview", "Open interview"]
+      ]
+    },
+    {
+      "id": "analyst",
+      "label": "Data analyst",
+      "resume": "Name SQL or spreadsheet work, one dataset, and one insight you found.",
+      "prepare": [
+        "Write SELECT, JOIN, GROUP BY, and WHERE versus HAVING without notes.",
+        "Practise reading a small table out loud: columns first, then one insight.",
+        "Keep quantitative aptitude warm: averages, percentages, and ratios."
+      ],
+      "rooms": [
+        ["/technical", "Open technical"],
+        ["/aptitude", "Open aptitude"],
+        ["/interview", "Open interview"]
+      ]
+    },
+    {
+      "id": "qa",
+      "label": "QA engineer",
+      "resume": "Name a feature you tested, the cases you wrote, and one bug you found.",
+      "prepare": [
+        "Write test cases for a login form: happy path, empty fields, and a wrong password.",
+        "Revise basic programming so you can read a function and say what it returns.",
+        "Practise explaining a bug: steps to reproduce, expected result, actual result."
+      ],
+      "rooms": [
+        ["/technical", "Open technical"],
+        ["/coding", "Open coding"],
+        ["/hr", "Open HR"]
+      ]
+    },
+    {
+      "id": "support",
+      "label": "IT support",
+      "resume": "Name the systems you have used and one issue you diagnosed.",
+      "prepare": [
+        "Walk through DNS, HTTP, and a simple network failure in plain words.",
+        "Revise OS basics: process, memory, and what to check when a machine is slow.",
+        "Practise a calm spoken answer: listen, restate the issue, then give the next step."
+      ],
+      "rooms": [
+        ["/technical", "Open technical"],
+        ["/hr", "Open HR"],
+        ["/interview", "Open interview"]
+      ]
+    },
+    {
+      "id": "business",
+      "label": "Business analyst",
+      "resume": "Name a problem you broke down, the people involved, and the recommendation.",
+      "prepare": [
+        "Practise aptitude: percentages, ratios, and reading a short case.",
+        "Prepare one STAR story about working with others or handling a deadline.",
+        "Write a short email that states the ask, the context, and the next step."
+      ],
+      "rooms": [
+        ["/aptitude", "Open aptitude"],
+        ["/hr", "Open HR"],
+        ["/resume-builder", "Stay on resume"]
+      ]
+    }
+  ],
+  "interests": [
+    {
+      "id": "dsa",
+      "label": "Coding and DSA",
+      "prepare": "Pick one array or string problem. Write the approach before the code.",
+      "to": "/coding",
+      "action": "Open coding"
+    },
+    {
+      "id": "sql",
+      "label": "Databases and SQL",
+      "prepare": "Revise keys, joins, and one normalisation example you can say without notes.",
+      "to": "/technical",
+      "action": "Open technical"
+    },
+    {
+      "id": "systems",
+      "label": "OS and networks",
+      "prepare": "Explain deadlock or DNS with one example from a lab or a daily app.",
+      "to": "/technical",
+      "action": "Open technical"
+    },
+    {
+      "id": "aptitude",
+      "label": "Aptitude and reasoning",
+      "prepare": "Sit five timed questions on speed, work, or series, then read the misses.",
+      "to": "/aptitude",
+      "action": "Open aptitude"
+    },
+    {
+      "id": "communication",
+      "label": "Communication and HR",
+      "prepare": "Record a 60-second introduction: who you are, one project, and the role you want.",
+      "to": "/interview",
+      "action": "Open interview"
+    },
+    {
+      "id": "analytics",
+      "label": "Analytics",
+      "prepare": "Take one small table and state one comparison a hiring manager could use.",
+      "to": "/technical",
+      "action": "Open technical"
+    }
+  ],
+  "topics": {
+    "Quantitative": {
+      "prepare": "Redo speed, work, and average questions, then sit a short aptitude set.",
+      "to": "/aptitude",
+      "action": "Open aptitude"
+    },
+    "Logical": {
+      "prepare": "Practise series and pattern questions, and write the rule before you pick.",
+      "to": "/aptitude",
+      "action": "Open aptitude"
+    },
+    "Verbal": {
+      "prepare": "Revise synonyms and short reading items, then sit verbal practice.",
+      "to": "/aptitude",
+      "action": "Open aptitude"
+    },
+    "Aptitude": {
+      "prepare": "Sit aptitude practice, then a timed paper, and read every missed item.",
+      "to": "/aptitude",
+      "action": "Open aptitude"
+    },
+    "Python": {
+      "prepare": "Write three short list or string operations and run them.",
+      "to": "/technical",
+      "action": "Open technical"
+    },
+    "Java": {
+      "prepare": "Revise one Java concept from the missed question and explain it aloud.",
+      "to": "/technical",
+      "action": "Open technical"
+    },
+    "C": {
+      "prepare": "Trace one C snippet on paper: variables, loops, and the printed result.",
+      "to": "/technical",
+      "action": "Open technical"
+    },
+    "DBMS": {
+      "prepare": "Sit five DBMS MCQs, then explain 2NF in your own words.",
+      "to": "/technical",
+      "action": "Open technical"
+    },
+    "OS": {
+      "prepare": "Explain deadlock with one example from a lab exercise.",
+      "to": "/technical",
+      "action": "Open technical"
+    },
+    "CN": {
+      "prepare": "Walk through DNS and HTTP in under a minute.",
+      "to": "/technical",
+      "action": "Open technical"
+    },
+    "DSA": {
+      "prepare": "Solve one coding problem: write the approach before the code.",
+      "to": "/coding",
+      "action": "Open coding"
+    },
+    "Technical": {
+      "prepare": "Filter technical practice by the subject you missed, then sit the test.",
+      "to": "/technical",
+      "action": "Open technical"
+    },
+    "Behavioural": {
+      "prepare": "Rewrite one HR answer as situation, action, and result.",
+      "to": "/hr",
+      "action": "Open HR"
+    },
+    "Communication": {
+      "prepare": "Record one interview answer, then rewrite the first sentence.",
+      "to": "/interview",
+      "action": "Open interview"
+    },
+    "Communication clarity": {
+      "prepare": "Sit the interview again and make the project answer easier to follow.",
+      "to": "/soft-skills/interview",
+      "action": "Open interview sitting"
+    },
+    "Grammar and vocabulary": {
+      "prepare": "Sit the writing paper, then rewrite the paragraph after the notes.",
+      "to": "/soft-skills/writing",
+      "action": "Open writing sitting"
+    },
+    "Fluency and confidence": {
+      "prepare": "Sit the interview again and cut filler words from the spoken answers.",
+      "to": "/soft-skills/interview",
+      "action": "Open interview sitting"
+    },
+    "Presentation skills": {
+      "prepare": "Sit the interview and present the project with a problem, example, and result.",
+      "to": "/soft-skills/interview",
+      "action": "Open interview sitting"
+    },
+    "Teamwork and leadership": {
+      "prepare": "Sit the interview and add one turn to the group discussion.",
+      "to": "/soft-skills/interview",
+      "action": "Open interview sitting"
+    },
+    "Email and business writing": {
+      "prepare": "Sit the writing paper and rewrite the email with a greeting, the ask, and a close.",
+      "to": "/soft-skills/writing",
+      "action": "Open writing sitting"
+    },
+    "Interview readiness": {
+      "prepare": "Sit the interview and practise the unknown-question situation.",
+      "to": "/soft-skills/interview",
+      "action": "Open interview sitting"
+    },
+    "Body language and etiquette": {
+      "prepare": "Sit the interview with the camera checklist, then answer the etiquette scenario.",
+      "to": "/soft-skills/interview",
+      "action": "Open interview sitting"
+    }
+  }
+}

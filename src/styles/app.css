@@ -328,6 +328,53 @@
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: var(--space-lg);
+  align-items: stretch;
+}
+
+.resume-grid form,
+.resume-grid aside {
+  align-content: start;
+}
+
+.resume-grid .figure {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+.interest-set {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.interest-set legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs) var(--space-md);
+}
+
+.form-grid .choice {
+  display: flex;
+}
+
+.prep-guide h3 {
+  font-size: var(--text-lg);
+}
+
+.prep-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: var(--space-sm);
 }
 
 .guide {
@@ -345,11 +392,14 @@
   padding: 0;
   display: grid;
   gap: var(--space-xs);
+  align-content: start;
 }
 
 .check-list li {
-  display: flex;
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
   gap: var(--space-sm);
+  align-items: baseline;
 }
 
 .results-table td:nth-child(2),
@@ -359,6 +409,21 @@
 .results-table th:nth-child(3),
 .results-table th:nth-child(4) {
   white-space: nowrap;
+}
+
+.soft-metrics {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.soft-metrics li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  align-items: baseline;
 }
 
 .not-found {
@@ -420,6 +485,10 @@
   .room-list,
   .interview-grid,
   .resume-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .interest-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

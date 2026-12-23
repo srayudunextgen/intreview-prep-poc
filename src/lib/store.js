@@ -12,6 +12,8 @@ const emptyResume = {
   education: "",
   skills: "",
   project: "",
+  role: "",
+  interests: [],
 };
 
 function seed() {
@@ -50,7 +52,11 @@ export function readCollege() {
       announcements: parsed.announcements ?? seedAnnouncements,
       students: parsed.students ?? seedStudents,
       attempts: parsed.attempts ?? [],
-      resume: { ...emptyResume, ...(parsed.resume || {}) },
+      resume: {
+        ...emptyResume,
+        ...(parsed.resume || {}),
+        interests: Array.isArray(parsed.resume?.interests) ? parsed.resume.interests : [],
+      },
       resources: parsed.resources ?? [],
     };
   } catch {

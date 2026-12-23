@@ -9,6 +9,7 @@ const links = [
   ["/interview", "Interview", "voice"],
   ["/resume-builder", "Resume", "resume"],
   ["/skill-gap", "Skill gap", "skill"],
+  ["/soft-skills", "Soft skills", "soft"],
   ["/results", "Results", "engagement"],
   ["/resources", "Guides", "guides"],
   ["/bookmarks", "Bookmarks", "bookmark"],

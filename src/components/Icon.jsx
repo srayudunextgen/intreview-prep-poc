@@ -7,6 +7,7 @@ const paths = {
   voice: "M12 4a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3zm-6 8a6 6 0 0 0 12 0M12 18v3",
   resume: "M7 4h7l4 4v12H7zM14 4v4h4M9 12h6M9 16h6",
   skill: "M5 16c2-6 4-8 7-8s5 2 7 8M8 16h8",
+  soft: "M8 10a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zM4 19a4 4 0 0 1 8 0m0 0a4 4 0 0 1 8 0",
   guides: "M5 5h6v14H5zm8 0h6v14h-6z",
   bookmark: "M7 4h10v16l-5-3-5 3z",
   assigned: "M8 6h11M8 12h11M8 18h11M5 6h.01M5 12h.01M5 18h.01",

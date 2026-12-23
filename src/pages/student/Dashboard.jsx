@@ -8,6 +8,7 @@ const rooms = [
   ["/hr", "HR", "Write the answer, then sit the HR test."],
   ["/interview", "Interview", "Camera on. Answer the AI interviewer."],
   ["/skill-gap", "Skill gap", "A baseline that writes the next path."],
+  ["/soft-skills", "Soft skills", "One interview and one writing sitting. Each scores the related parameters."],
 ];
 
 export default function Dashboard() {

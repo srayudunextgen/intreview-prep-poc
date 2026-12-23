@@ -47,6 +47,28 @@ export default function Results() {
             {formatWhen(attempt.at)}
           </p>
         </div>
+        {Array.isArray(attempt.metrics) && attempt.metrics.length ? (
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>Scale</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                {attempt.metrics.map((row) => (
+                  <tr key={row.id}>
+                    <td>{row.parameter}</td>
+                    <td>{row.band || row.scale}</td>
+                    <td className="num">{row.score}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
         {Array.isArray(attempt.detail) ? (
           <ol className="report-list">
             {attempt.detail.map((row, i) => {
@@ -55,6 +77,7 @@ export default function Results() {
                 <li className="card" key={item.id || i}>
                   <p className="page-meta">{item.ok === false ? "Needs work" : item.ok ? "Met" : "Note"}</p>
                   <h2>{item.prompt || item.question || `Item ${i + 1}`}</h2>
+                  {item.category ? <p className="page-help">{item.category}</p> : null}
                   {item.answer ? <p>{item.answer}</p> : null}
                   {item.explanation ? <p className="explain">{item.explanation}</p> : null}
                   {!item.explanation && item.notes ? (

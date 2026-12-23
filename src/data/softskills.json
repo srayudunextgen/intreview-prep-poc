@@ -1,0 +1,163 @@
+[
+  {
+    "id": "interview",
+    "title": "Interview sitting",
+    "lead": "Sit one camera interview. The same answers score communication, fluency, presentation, teamwork, readiness, and etiquette.",
+    "needsCamera": true,
+    "metrics": [
+      { "id": "communication-clarity", "parameter": "Communication clarity", "scale": "Low / Medium / High" },
+      { "id": "fluency-confidence", "parameter": "Fluency and confidence", "scale": "Rating (1–5)" },
+      { "id": "presentation-skills", "parameter": "Presentation skills", "scale": "Rubric score" },
+      { "id": "teamwork-leadership", "parameter": "Teamwork and leadership", "scale": "Rating" },
+      { "id": "interview-readiness", "parameter": "Interview readiness", "scale": "Score" },
+      { "id": "body-language", "parameter": "Body language and etiquette", "scale": "Rating" }
+    ],
+    "items": [
+      {
+        "id": "iv-1",
+        "kind": "checklist",
+        "prompt": "Before you speak, confirm each point you can actually do in this sitting.",
+        "checks": [
+          "Camera is at eye level",
+          "Face is lit from the front",
+          "I greeted the panel before answering",
+          "I will pause instead of filling silence"
+        ],
+        "metrics": ["body-language"]
+      },
+      {
+        "id": "iv-2",
+        "kind": "speak",
+        "prompt": "Greet the panel, then introduce yourself in under one minute: who you are, one project, and the role you want.",
+        "keywords": ["student", "project", "role"],
+        "metrics": ["communication-clarity", "fluency-confidence", "body-language", "interview-readiness"]
+      },
+      {
+        "id": "iv-3",
+        "kind": "speak",
+        "prompt": "Present that project now. Open with the problem, give one example, and close with the result.",
+        "keywords": ["problem", "example", "result"],
+        "metrics": ["communication-clarity", "presentation-skills", "fluency-confidence"]
+      },
+      {
+        "id": "iv-4",
+        "kind": "speak",
+        "prompt": "Why should a campus team hire you? Connect one skill you already have to the work.",
+        "keywords": ["skill", "project", "learn"],
+        "metrics": ["fluency-confidence", "interview-readiness", "communication-clarity"]
+      },
+      {
+        "id": "iv-5",
+        "kind": "speak",
+        "prompt": "Situation: The interviewer asks a question you do not know. What do you say and do next?",
+        "keywords": ["know", "think", "learn"],
+        "metrics": ["interview-readiness", "fluency-confidence"]
+      },
+      {
+        "id": "iv-6",
+        "kind": "speak",
+        "prompt": "Describe a time you disagreed with a teammate. Say what you did and what happened after.",
+        "keywords": ["listen", "decision", "after"],
+        "metrics": ["teamwork-leadership", "communication-clarity", "fluency-confidence"]
+      },
+      {
+        "id": "iv-7",
+        "kind": "gd",
+        "prompt": "Topic: A project team is late. How should the group recover this week?",
+        "peers": [
+          "We should cut the extra screens and finish the core flow first.",
+          "Someone needs to own the daily check-in so work does not sit idle."
+        ],
+        "keywords": ["team", "priority", "because"],
+        "metrics": ["teamwork-leadership", "fluency-confidence"]
+      },
+      {
+        "id": "iv-8",
+        "kind": "speak",
+        "prompt": "Close the interview: thank the panel, restate one strength, and ask one useful question.",
+        "keywords": ["thank", "skill", "question"],
+        "metrics": ["interview-readiness", "body-language", "presentation-skills"]
+      },
+      {
+        "id": "iv-9",
+        "kind": "mcq",
+        "prompt": "During a classroom mock interview, which action is better?",
+        "options": [
+          "Look at the floor while answering.",
+          "Look at the lens, sit still, and stop when the answer is done.",
+          "Turn away to read notes on the desk.",
+          "Keep talking after the answer is complete."
+        ],
+        "answer": 1,
+        "explanation": "Eye line, a steady seat, and a clean stop read as ready for the room.",
+        "metrics": ["body-language"]
+      }
+    ]
+  },
+  {
+    "id": "writing",
+    "title": "Writing sitting",
+    "lead": "Sit one written paper. Grammar, vocabulary, email, and a case note are scored from the same sitting.",
+    "needsCamera": false,
+    "metrics": [
+      { "id": "grammar-vocabulary", "parameter": "Grammar and vocabulary", "scale": "% Score" },
+      { "id": "email-writing", "parameter": "Email and business writing", "scale": "Score" }
+    ],
+    "items": [
+      {
+        "id": "wr-1",
+        "kind": "mcq",
+        "prompt": "Choose the correct sentence.",
+        "options": [
+          "She don't know the answer.",
+          "She doesn't know the answer.",
+          "She not know the answer.",
+          "She doesn't knows the answer."
+        ],
+        "answer": 1,
+        "explanation": "With she, the verb is doesn't, and the main verb stays know.",
+        "metrics": ["grammar-vocabulary"]
+      },
+      {
+        "id": "wr-2",
+        "kind": "mcq",
+        "prompt": "Choose the word closest in meaning to concise.",
+        "options": ["Lengthy", "Brief", "Vague", "Harsh"],
+        "answer": 1,
+        "explanation": "Concise means brief and clear.",
+        "metrics": ["grammar-vocabulary"]
+      },
+      {
+        "id": "wr-3",
+        "kind": "mcq",
+        "prompt": "Fill the gap: Each of the students _____ a laptop.",
+        "options": ["have", "has", "having", "are having"],
+        "answer": 1,
+        "explanation": "Each takes a singular verb: has.",
+        "metrics": ["grammar-vocabulary"]
+      },
+      {
+        "id": "wr-4",
+        "kind": "write",
+        "prompt": "Write a short paragraph on why clear writing matters in a campus placement process.",
+        "rubric": ["clear", "interview", "write"],
+        "grammar": true,
+        "metrics": ["grammar-vocabulary"]
+      },
+      {
+        "id": "wr-5",
+        "kind": "email",
+        "prompt": "Write an email to the placement office. Ask to reschedule a mock interview from Friday to Monday, and give one reason.",
+        "rubric": ["interview", "monday", "reason"],
+        "metrics": ["email-writing", "grammar-vocabulary"]
+      },
+      {
+        "id": "wr-6",
+        "kind": "case",
+        "prompt": "Case: A student missed a coding test because the lab login failed. Write a short note to the coordinator: what happened, what you need, and the next step.",
+        "rubric": ["login", "test", "next"],
+        "metrics": ["email-writing", "grammar-vocabulary"]
+      }
+    ]
+  }
+]
