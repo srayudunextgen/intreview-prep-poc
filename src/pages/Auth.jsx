@@ -1,8 +1,8 @@
 import { useEffect, useId, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Logo from "../components/Logo.jsx";
+import { BRAND } from "../brand.js";
 import { writeSession } from "../lib/session.js";
-import "../styles/landing.css";
 import "../styles/auth.css";
 
 const COPY = {
@@ -15,6 +15,9 @@ const COPY = {
     demoName: "College student",
     demoEmail: "student@demo.stillroom",
     dashboard: "/student-dashboard",
+    photo: "/images/stillroom-interview-sit.jpg",
+    photoAlt: "A student sitting a practice interview at a laptop in a quiet room",
+    photoLine: BRAND.tagline,
   },
   teacher: {
     door: "Teacher",
@@ -25,6 +28,9 @@ const COPY = {
     demoName: "Placement teacher",
     demoEmail: "teacher@demo.stillroom",
     dashboard: "/teacher-dashboard",
+    photo: "/images/stillroom-teacher-desk.jpg",
+    photoAlt: "A teacher reviewing student work on a laptop at a desk",
+    photoLine: "Set the week’s modules and notes. Students read the same work on Assigned.",
   },
 };
 
@@ -81,21 +87,11 @@ export default function Auth({ role, mode }) {
 
   return (
     <main className="auth-page">
-      <section className="auth-preview" aria-label="Interview preview">
-        <div className="preview">
-          <div className="preview__bar">
-            <span>Interview room</span>
-            <span className="timer">Ready</span>
-          </div>
-          <div className="preview__stage">
-            <div className="preview__cam">
-              <p>Camera preview sits here once the sitting starts.</p>
-            </div>
-            <div className="preview__ask">
-              <p className="page-meta">Next question</p>
-              <h2>Tell me about a project you are proud of.</h2>
-            </div>
-          </div>
+      <section className="auth-preview" aria-label={copy.door}>
+        <img src={copy.photo} alt={copy.photoAlt} width="1600" height="900" />
+        <div className="auth-preview__copy">
+          <p className="auth-preview__brand">{BRAND.name}</p>
+          <p>{copy.photoLine}</p>
         </div>
       </section>
 

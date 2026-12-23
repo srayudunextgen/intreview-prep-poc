@@ -4,12 +4,48 @@ import Logo from "../components/Logo.jsx";
 import "../styles/landing.css";
 
 const rooms = [
-  ["Aptitude", "Quantitative, logical, and verbal questions.", "/aptitude", "/aptitude/test"],
-  ["Technical", "C, Java, Python, DBMS, OS, networks, and DSA.", "/technical", "/technical/test"],
-  ["Coding", "Write JavaScript, then run it against test cases.", "/coding", "/coding/test"],
-  ["HR", "Write the answer, then sit a timed HR paper.", "/hr", "/hr/test"],
-  ["Resume", "Edit the draft and check the placement checklist.", "/resume-builder", "/resume-builder"],
-  ["Skill gap", "A baseline that writes the next practice path.", "/skill-gap", "/skill-gap"],
+  {
+    title: "Aptitude",
+    line: "Quantitative, logical, and verbal questions.",
+    image: "/images/screens/screen-aptitude.png",
+    alt: "Aptitude practice screen with a percent question and four answers",
+    hasTest: true,
+  },
+  {
+    title: "Technical",
+    line: "C, Java, Python, DBMS, OS, networks, and DSA.",
+    image: "/images/screens/screen-technical.png",
+    alt: "Technical practice screen with a Python question and four answers",
+    hasTest: true,
+  },
+  {
+    title: "Coding",
+    line: "Write JavaScript, then run it against test cases.",
+    image: "/images/screens/screen-coding.png",
+    alt: "Coding challenge screen with a problem statement and an editor",
+    hasTest: true,
+  },
+  {
+    title: "HR",
+    line: "Write the answer, then sit a timed HR paper.",
+    image: "/images/screens/screen-hr.png",
+    alt: "HR practice screen with a behavioural question and an answer box",
+    hasTest: true,
+  },
+  {
+    title: "Resume",
+    line: "Edit the draft and check the placement checklist.",
+    image: "/images/screens/screen-resume.png",
+    alt: "Resume builder with a draft on the left and a checklist on the right",
+    hasTest: false,
+  },
+  {
+    title: "Skill gap",
+    line: "A baseline that writes the next practice path.",
+    image: "/images/screens/screen-skill-gap.png",
+    alt: "Skill gap screen with a DSA practice path after the baseline",
+    hasTest: false,
+  },
 ];
 
 export default function Landing() {
@@ -33,7 +69,7 @@ export default function Landing() {
       <main id="main">
         <section className="hero">
           <div className="container hero__grid">
-            <div>
+            <div className="hero__copy">
               <h1>Sit the interview before the campus drive.</h1>
               <p className="lead">
                 Practise each room, take a timed test, then answer an AI interviewer on camera.
@@ -47,22 +83,31 @@ export default function Landing() {
                 </Link>
               </div>
             </div>
-            <aside className="preview" aria-label="Interview preview">
-              <div className="preview__bar">
-                <span>Mixed interview</span>
-                <span className="timer">12:00</span>
-              </div>
-              <div className="preview__stage">
-                <div className="preview__cam">
-                  <p>Camera on. Look at the lens when you start.</p>
-                </div>
-                <div className="preview__ask">
-                  <p className="page-meta">Question 1 of 4</p>
-                  <h2>Tell me about a project you are proud of.</h2>
-                  <p className="page-help">The interviewer listens, then asks a follow-up from your answer.</p>
-                </div>
-              </div>
-            </aside>
+            <figure className="hero__photo">
+              <img
+                src="/images/stillroom-interview-sit.jpg"
+                alt="A student sitting a practice interview at a laptop in a quiet room"
+                width="1600"
+                height="900"
+              />
+            </figure>
+          </div>
+        </section>
+
+        <section className="section section--product" aria-labelledby="product-title">
+          <div className="container">
+            <div className="section__intro">
+              <h2 id="product-title">The rooms, on screen</h2>
+              <p className="lead">The same home students open after login: next sitting, scores, and assigned work.</p>
+            </div>
+            <figure className="shot shot--wide">
+              <img
+                src="/images/screens/screen-dashboard.png"
+                alt="Student home with the next sitting, last scores, assigned modules, and announcements"
+                width="1120"
+                height="720"
+              />
+            </figure>
           </div>
         </section>
 
@@ -74,14 +119,41 @@ export default function Landing() {
             </div>
             <div className="steps" id="tests">
               <article className="step">
+                <figure className="step__photo">
+                  <img
+                    src="/images/stillroom-practice-desk.jpg"
+                    alt="A student writing notes beside a laptop during untimed practice"
+                    width="1200"
+                    height="900"
+                    loading="lazy"
+                  />
+                </figure>
                 <h3>Practice</h3>
                 <p>Open one room. Answer without a clock. Read the explanation, then try the next question.</p>
               </article>
               <article className="step">
+                <figure className="step__photo">
+                  <img
+                    src="/images/stillroom-coding-desk.jpg"
+                    alt="A student working through a coding sitting on a laptop"
+                    width="1200"
+                    height="900"
+                    loading="lazy"
+                  />
+                </figure>
                 <h3>Test</h3>
                 <p>Sit the same room with a timer. No hints until you submit. The score goes to Results.</p>
               </article>
               <article className="step">
+                <figure className="step__photo">
+                  <img
+                    src="/images/stillroom-video-answer.jpg"
+                    alt="A student speaking an interview answer toward a laptop camera"
+                    width="1200"
+                    height="900"
+                    loading="lazy"
+                  />
+                </figure>
                 <h3>Interview</h3>
                 <p>Turn the camera on. Answer out loud. The interviewer scores the answer and asks a follow-up.</p>
               </article>
@@ -96,15 +168,18 @@ export default function Landing() {
               <p className="lead">Each room has practice first, then a test when you want the clock.</p>
             </div>
             <div className="rooms">
-              {rooms.map(([title, line, practice, test]) => (
-                <article className="room-row" key={title}>
-                  <h3>{title}</h3>
-                  <p>{line}</p>
+              {rooms.map((room) => (
+                <article className="room-card" key={room.title}>
+                  <figure className="room-card__shot">
+                    <img src={room.image} alt={room.alt} width="1120" height="720" loading="lazy" />
+                  </figure>
+                  <h3>{room.title}</h3>
+                  <p>{room.line}</p>
                   <div className="row-actions">
                     <Link className="btn btn--quiet" to="/student-login">
                       Practice
                     </Link>
-                    {practice !== test ? (
+                    {room.hasTest ? (
                       <Link className="btn btn--ghost" to="/student-login">
                         Test
                       </Link>
@@ -118,6 +193,15 @@ export default function Landing() {
 
         <section className="section section--tint" id="interview">
           <div className="container interview-block">
+            <figure className="interview-block__photo">
+              <img
+                src="/images/stillroom-video-answer.jpg"
+                alt="A student looking at the laptop camera while answering an interview question"
+                width="1200"
+                height="900"
+                loading="lazy"
+              />
+            </figure>
             <div>
               <h2>AI video interview</h2>
               <p className="lead">
@@ -130,24 +214,54 @@ export default function Landing() {
                 <li>A report with score, notes, and the transcript.</li>
               </ul>
             </div>
-            <div className="card">
-              <p className="page-meta">Report after the sitting</p>
-              <h3>What the report holds</h3>
-              <p>Each answer, the transcript, notes on length and structure, and the follow-up that was asked. Practice mode shows notes after each question. Test mode holds the report until the end.</p>
-            </div>
           </div>
         </section>
 
         <section className="section" id="teachers">
           <div className="container teacher-block">
+            <figure className="teacher-block__photo">
+              <img
+                src="/images/stillroom-teacher-desk.jpg"
+                alt="A teacher reviewing student work on a laptop at a desk"
+                width="1200"
+                height="900"
+                loading="lazy"
+              />
+            </figure>
             <div>
               <h2>For teachers</h2>
               <p className="lead">Set the week’s modules and notes. Students read the same work on Assigned.</p>
-            </div>
-            <div className="card">
-              <p>Create a question, assign a module, or publish an announcement. Engagement reads the sittings students actually completed.</p>
+              <p className="teacher-block__copy">
+                Create a question, assign a module, or publish an announcement. Engagement reads the sittings students actually completed.
+              </p>
               <div className="hero__actions">
                 <Link className="btn btn--primary" to="/teacher-login">
+                  Teacher login
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section section--close">
+          <div className="container close-block">
+            <figure className="close-block__photo">
+              <img
+                src="/images/stillroom-quiet-room.jpg"
+                alt="An empty desk and chair by a window in a quiet practice room"
+                width="1600"
+                height="900"
+                loading="lazy"
+              />
+            </figure>
+            <div>
+              <h2>Practise here, then sit the drive.</h2>
+              <p className="lead">Students and teachers use the same college rooms, from the first question to the interview report.</p>
+              <div className="hero__actions">
+                <Link className="btn btn--primary" to="/student-login">
+                  Student login
+                </Link>
+                <Link className="btn btn--quiet" to="/teacher-login">
                   Teacher login
                 </Link>
               </div>
