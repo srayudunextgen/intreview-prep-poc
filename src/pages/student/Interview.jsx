@@ -160,7 +160,7 @@ export default function Interview() {
       <section className="page page--narrow">
         <div className="page-head">
           <h1>Interview</h1>
-          <p className="page-lead">Choose a track, then sit with the camera on or switch to voice only.</p>
+          <p className="page-lead">Choose a track, then start with the camera on or switch to voice only.</p>
         </div>
         <form
           className="card interview-setup"

@@ -20,7 +20,7 @@ export default function Engagement() {
     <section className="page">
       <div className="page-head">
         <h1>Engagement</h1>
-        <p className="page-lead">Minutes and sittings from results stored in this browser, plus the class list.</p>
+        <p className="page-lead">Minutes and sessions from results stored in this browser, plus the class list.</p>
       </div>
 
       {rows.length ? (
@@ -31,7 +31,7 @@ export default function Engagement() {
                 <th>Student</th>
                 <th>Group</th>
                 <th>Minutes this week</th>
-                <th>Sittings completed</th>
+                <th>Sessions completed</th>
               </tr>
             </thead>
             <tbody>

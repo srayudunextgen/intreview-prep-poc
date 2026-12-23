@@ -1,6 +1,6 @@
-# Stillroom
+# PrepPilot
 
-Placement preparation for college students and teachers. Students practise each room, sit a timed test, and take an AI video interview. Teachers keep the question bank, assigned modules, and announcements.
+Placement preparation for college students and teachers. Students practise each room, take a timed test, and take an AI video interview. Teachers keep the question bank, assigned modules, and announcements.
 
 ## Run
 
@@ -11,7 +11,7 @@ npm run dev
 
 Open `http://localhost:5173/landing`.
 
-College account shortcut: `student@demo.stillroom` or `teacher@demo.stillroom`, password `demo`. Session and college data stay in the browser.
+College account shortcut: `student@demo.preppilot` or `teacher@demo.preppilot`, password `demo`. Session and college data stay in the browser.
 
 ## Roles
 

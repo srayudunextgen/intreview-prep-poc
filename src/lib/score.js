@@ -25,7 +25,8 @@ function writtenNotes(count, hits, rubric) {
   if (count < 20) notes.push("Add a specific example so the answer can be followed.");
   else notes.push("The answer is long enough to follow.");
   if (rubric.length && hits.length === 0) notes.push("Name the situation, the action, and what changed.");
-  else if (hits.length) notes.push(`Covered: ${hits.join(", ")}.`);
+  else if (rubric.length && hits.length === rubric.length) notes.push("The answer included the points this task asked for.");
+  else if (hits.length) notes.push("The answer included some of the points this task asked for. Add the missing detail.");
   return notes;
 }
 
@@ -48,25 +49,27 @@ export function scoreSpokenAnswer(text, prompt) {
     words: words.length,
     fillerCount,
     keywords,
-    notes: spokenNotes(words.length, keywords, fillerCount),
+    notes: spokenNotes(words.length, keywords, prompt.keywords || [], fillerCount),
   };
 }
 
-function spokenNotes(count, keywords, fillerCount) {
+function spokenNotes(count, keywords, expected, fillerCount) {
   const notes = [];
   if (count < 25) notes.push("Give one concrete example and the result.");
   else notes.push("The answer has enough detail to follow.");
-  if (keywords.length) notes.push(`Used: ${keywords.join(", ")}.`);
-  else notes.push("Name the project, your part, and the result.");
+  if (expected.length && keywords.length === expected.length) {
+    notes.push("The answer covered the points this question asked for.");
+  } else if (keywords.length) {
+    notes.push("The answer covered some of the points this question asked for. Add the missing detail.");
+  } else {
+    notes.push("Name the project, your part, and the result.");
+  }
   if (fillerCount > 2) notes.push("Pause instead of filling the gap with um or like.");
   else notes.push("Pace stayed steady.");
   return notes;
 }
 
 export function followUpFor(text, prompt) {
-  const lower = (text || "").toLowerCase();
-  const missing = (prompt.keywords || []).find((word) => !lower.includes(word.toLowerCase()));
-  if (missing) return `You mentioned the work. What was your part in the ${missing}?`;
   if ((text || "").trim().split(/\s+/).length < 25) return "What would you do differently if you started that again?";
   return prompt.followUp || "What did you learn from that, and how would you use it in this role?";
 }

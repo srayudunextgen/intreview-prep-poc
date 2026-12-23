@@ -2,7 +2,7 @@
   {
     "id": "stu-1",
     "name": "College student",
-    "email": "student@demo.stillroom",
+    "email": "student@demo.preppilot",
     "group": "CSE-A",
     "minutesThisWeek": 0,
     "modulesCompleted": 0
@@ -10,7 +10,7 @@
   {
     "id": "stu-2",
     "name": "CSE-A classmate",
-    "email": "peer@demo.stillroom",
+    "email": "peer@demo.preppilot",
     "group": "CSE-A",
     "minutesThisWeek": 54,
     "modulesCompleted": 1

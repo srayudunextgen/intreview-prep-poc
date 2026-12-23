@@ -101,7 +101,7 @@ export default function Results() {
       </div>
       {college.attempts.length === 0 ? (
         <div className="empty">
-          <h2>No sittings yet</h2>
+          <h2>No results yet</h2>
           <p>Finish a practice set, a test, or an interview. The result will wait here.</p>
         </div>
       ) : (
@@ -109,7 +109,7 @@ export default function Results() {
           <table className="results-table">
             <thead>
               <tr>
-                <th>Sitting</th>
+                <th>Session</th>
                 <th>Kind</th>
                 <th>Score</th>
                 <th>Time</th>

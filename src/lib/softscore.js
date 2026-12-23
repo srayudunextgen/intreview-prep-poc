@@ -81,7 +81,8 @@ export function scoreEmail(text, rubric = []) {
   } else notes.push("Close with Thank you or Regards.");
   const hits = rubric.filter((word) => lower.includes(word.toLowerCase()));
   score += Math.min(30, hits.length * 10);
-  if (hits.length) notes.push(`Covered: ${hits.join(", ")}.`);
+  if (rubric.length && hits.length === rubric.length) notes.push("The note named the request, the date or case, and the next step.");
+  else if (hits.length) notes.push("The note named part of the request. Add the date or case and the next step.");
   else notes.push("Name the request, the date or case, and the next step.");
   if (/[.!?]/.test(clean)) score += 10;
   return { score: Math.min(100, score), notes, hits };

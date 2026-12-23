@@ -1,8 +1,13 @@
-const KEY = "cip-session";
+const KEY = "preppilot-session";
+const LEGACY_KEY = "cip-session";
 
 export function readSession() {
   try {
-    return JSON.parse(sessionStorage.getItem(KEY) || "null");
+    const raw = sessionStorage.getItem(KEY) || sessionStorage.getItem(LEGACY_KEY);
+    if (!raw) return null;
+    const session = JSON.parse(raw);
+    if (!sessionStorage.getItem(KEY)) sessionStorage.setItem(KEY, raw);
+    return session;
   } catch {
     return null;
   }
@@ -14,13 +19,18 @@ export function writeSession(session) {
 
 export function clearSession() {
   sessionStorage.removeItem(KEY);
+  sessionStorage.removeItem(LEGACY_KEY);
 }
 
-const BOOKMARKS = "cip-bookmarks";
+const BOOKMARKS = "preppilot-bookmarks";
+const LEGACY_BOOKMARKS = "cip-bookmarks";
 
 export function readBookmarks() {
   try {
-    return JSON.parse(localStorage.getItem(BOOKMARKS) || "null") || [];
+    const raw = localStorage.getItem(BOOKMARKS) || localStorage.getItem(LEGACY_BOOKMARKS);
+    const ids = JSON.parse(raw || "null") || [];
+    if (!localStorage.getItem(BOOKMARKS) && raw) localStorage.setItem(BOOKMARKS, JSON.stringify(ids));
+    return ids;
   } catch {
     return [];
   }

@@ -43,7 +43,7 @@ export default function SkillGap() {
       day: i === 0 ? "Today" : i === 1 ? "Tomorrow" : "This week",
       task: needsWork.length
         ? paths.paths[topic] || `Practise ${topic}.`
-        : "Keep aptitude and technical practice warm. Sit a test when you want the clock.",
+        : "Keep aptitude and technical practice warm. Take a test when you want the clock.",
     }));
     const skillGap = { needsWork, dailyPath, byTopic };
     updateCollege((all) => ({ ...all, skillGap }));

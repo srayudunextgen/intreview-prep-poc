@@ -101,7 +101,7 @@
     {
       "id": "aptitude",
       "label": "Aptitude and reasoning",
-      "prepare": "Sit five timed questions on speed, work, or series, then read the misses.",
+      "prepare": "Answer five timed questions on speed, work, or series, then read the misses.",
       "to": "/aptitude",
       "action": "Open aptitude"
     },
@@ -122,7 +122,7 @@
   ],
   "topics": {
     "Quantitative": {
-      "prepare": "Redo speed, work, and average questions, then sit a short aptitude set.",
+      "prepare": "Redo speed, work, and average questions, then take a short aptitude set.",
       "to": "/aptitude",
       "action": "Open aptitude"
     },
@@ -132,12 +132,12 @@
       "action": "Open aptitude"
     },
     "Verbal": {
-      "prepare": "Revise synonyms and short reading items, then sit verbal practice.",
+      "prepare": "Revise synonyms and short reading items, then take verbal practice.",
       "to": "/aptitude",
       "action": "Open aptitude"
     },
     "Aptitude": {
-      "prepare": "Sit aptitude practice, then a timed paper, and read every missed item.",
+      "prepare": "Take aptitude practice, then a timed paper, and read every missed item.",
       "to": "/aptitude",
       "action": "Open aptitude"
     },
@@ -157,7 +157,7 @@
       "action": "Open technical"
     },
     "DBMS": {
-      "prepare": "Sit five DBMS MCQs, then explain 2NF in your own words.",
+      "prepare": "Answer five DBMS MCQs, then explain 2NF in your own words.",
       "to": "/technical",
       "action": "Open technical"
     },
@@ -177,7 +177,7 @@
       "action": "Open coding"
     },
     "Technical": {
-      "prepare": "Filter technical practice by the subject you missed, then sit the test.",
+      "prepare": "Filter technical practice by the subject you missed, then take the test.",
       "to": "/technical",
       "action": "Open technical"
     },
@@ -192,44 +192,44 @@
       "action": "Open interview"
     },
     "Communication clarity": {
-      "prepare": "Sit the interview again and make the project answer easier to follow.",
+      "prepare": "Take the interview again and make the project answer easier to follow.",
       "to": "/soft-skills/interview",
-      "action": "Open interview sitting"
+      "action": "Open interview session"
     },
     "Grammar and vocabulary": {
-      "prepare": "Sit the writing paper, then rewrite the paragraph after the notes.",
+      "prepare": "Take the writing paper, then rewrite the paragraph after the notes.",
       "to": "/soft-skills/writing",
-      "action": "Open writing sitting"
+      "action": "Open writing session"
     },
     "Fluency and confidence": {
-      "prepare": "Sit the interview again and cut filler words from the spoken answers.",
+      "prepare": "Take the interview again and cut filler words from the spoken answers.",
       "to": "/soft-skills/interview",
-      "action": "Open interview sitting"
+      "action": "Open interview session"
     },
     "Presentation skills": {
-      "prepare": "Sit the interview and present the project with a problem, example, and result.",
+      "prepare": "Take the interview and present the project with a problem, example, and result.",
       "to": "/soft-skills/interview",
-      "action": "Open interview sitting"
+      "action": "Open interview session"
     },
     "Teamwork and leadership": {
-      "prepare": "Sit the interview and add one turn to the group discussion.",
+      "prepare": "Take the interview and add one turn to the group discussion.",
       "to": "/soft-skills/interview",
-      "action": "Open interview sitting"
+      "action": "Open interview session"
     },
     "Email and business writing": {
-      "prepare": "Sit the writing paper and rewrite the email with a greeting, the ask, and a close.",
+      "prepare": "Take the writing paper and rewrite the email with a greeting, the ask, and a close.",
       "to": "/soft-skills/writing",
-      "action": "Open writing sitting"
+      "action": "Open writing session"
     },
     "Interview readiness": {
-      "prepare": "Sit the interview and practise the unknown-question situation.",
+      "prepare": "Take the interview and practise the unknown-question situation.",
       "to": "/soft-skills/interview",
-      "action": "Open interview sitting"
+      "action": "Open interview session"
     },
     "Body language and etiquette": {
-      "prepare": "Sit the interview with the camera checklist, then answer the etiquette scenario.",
+      "prepare": "Take the interview with the camera checklist, then answer the etiquette scenario.",
       "to": "/soft-skills/interview",
-      "action": "Open interview sitting"
+      "action": "Open interview session"
     }
   }
 }

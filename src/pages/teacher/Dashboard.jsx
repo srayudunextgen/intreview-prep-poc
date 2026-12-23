@@ -68,11 +68,11 @@ export default function TeacherDashboard() {
           </Link>
           <Link className="room-link" to="/engagement">
             <h3>See engagement</h3>
-            <p>Sittings completed and minutes from student results.</p>
+            <p>Sessions completed and minutes from student results.</p>
           </Link>
           <Link className="room-link" to="/teacher-soft-skills">
             <h3>Soft skills</h3>
-            <p>One interview sitting and one writing sitting. Each records the related parameters.</p>
+            <p>One interview session and one writing session. Each records the related parameters.</p>
           </Link>
         </div>
       </section>

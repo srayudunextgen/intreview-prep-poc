@@ -16,8 +16,8 @@ export default function SoftSkills({ role = "student" }) {
         <h1>Soft skills</h1>
         <p className="page-lead">
           {isStudent
-            ? "Sit one interview and one writing paper. Each sitting scores every related parameter from the same answers."
-            : "Students sit one interview and one writing paper. Each sitting records every related parameter."}
+            ? "Take one interview and one writing paper. Each session scores every related parameter from the same answers."
+            : "Students take one interview and one writing paper. Each session records every related parameter."}
         </p>
       </div>
 
@@ -43,13 +43,13 @@ export default function SoftSkills({ role = "student" }) {
               </ul>
               {last ? (
                 <p>
-                  Last sitting: {last.score}
+                  Last score: {last.score}
                   {last.max ? ` / ${last.max}` : ""}.
                 </p>
               ) : isStudent ? (
-                <p className="page-help">No sitting yet.</p>
+                <p className="page-help">No session yet.</p>
               ) : (
-                <p className="page-help">{sitting.items.length} tasks in this sitting.</p>
+                <p className="page-help">{sitting.items.length} tasks in this session.</p>
               )}
               {isStudent ? (
                 <div className="row-actions">
@@ -57,7 +57,7 @@ export default function SoftSkills({ role = "student" }) {
                     Start practice
                   </Link>
                   <Link className="btn btn--quiet" to={`/soft-skills/${sitting.id}/test`}>
-                    Sit test
+                    Take test
                   </Link>
                 </div>
               ) : null}

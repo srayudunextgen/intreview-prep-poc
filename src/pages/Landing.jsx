@@ -27,7 +27,7 @@ const rooms = [
   },
   {
     title: "HR",
-    line: "Write the answer, then sit a timed HR paper.",
+    line: "Write the answer, then take a timed HR paper.",
     image: "/images/screens/screen-hr.png",
     alt: "HR practice screen with a behavioural question and an answer box",
     hasTest: true,
@@ -70,9 +70,9 @@ export default function Landing() {
         <section className="hero">
           <div className="container hero__grid">
             <div className="hero__copy">
-              <h1>Sit the interview before the campus drive.</h1>
+              <h1>Prepare for the campus drive, then take the interview.</h1>
               <p className="lead">
-                Practise each room, take a timed test, then answer an AI interviewer on camera.
+                PrepPilot is where students practise each room, take a timed test, and answer an AI interviewer.
               </p>
               <div className="hero__actions">
                 <Link className="btn btn--primary" to="/student-login">
@@ -86,7 +86,7 @@ export default function Landing() {
             <figure className="hero__photo">
               <img
                 src="/images/stillroom-interview-sit.jpg"
-                alt="A student sitting a practice interview at a laptop in a quiet room"
+                alt="A student taking a practice interview at a laptop in a quiet room"
                 width="1600"
                 height="900"
               />
@@ -98,12 +98,12 @@ export default function Landing() {
           <div className="container">
             <div className="section__intro">
               <h2 id="product-title">The rooms, on screen</h2>
-              <p className="lead">The same home students open after login: next sitting, scores, and assigned work.</p>
+              <p className="lead">The same home students open after login: next practice, scores, and assigned work.</p>
             </div>
             <figure className="shot shot--wide">
               <img
                 src="/images/screens/screen-dashboard.png"
-                alt="Student home with the next sitting, last scores, assigned modules, and announcements"
+                alt="Student home with the next practice, last scores, assigned modules, and announcements"
                 width="1120"
                 height="720"
               />
@@ -114,7 +114,7 @@ export default function Landing() {
         <section className="section section--tint" id="practice">
           <div className="container">
             <div className="section__intro">
-              <h2>How a sitting works</h2>
+              <h2>How practice works</h2>
               <p className="lead">Three steps, in the same order a campus drive uses.</p>
             </div>
             <div className="steps" id="tests">
@@ -135,14 +135,14 @@ export default function Landing() {
                 <figure className="step__photo">
                   <img
                     src="/images/stillroom-coding-desk.jpg"
-                    alt="A student working through a coding sitting on a laptop"
+                    alt="A student working through a coding practice on a laptop"
                     width="1200"
                     height="900"
                     loading="lazy"
                   />
                 </figure>
                 <h3>Test</h3>
-                <p>Sit the same room with a timer. No hints until you submit. The score goes to Results.</p>
+                <p>Take the same room with a timer. No hints until you submit. The score goes to Results.</p>
               </article>
               <article className="step">
                 <figure className="step__photo">
@@ -232,7 +232,7 @@ export default function Landing() {
               <h2>For teachers</h2>
               <p className="lead">Set the week’s modules and notes. Students read the same work on Assigned.</p>
               <p className="teacher-block__copy">
-                Create a question, assign a module, or publish an announcement. Engagement reads the sittings students actually completed.
+                Create a question, assign a module, or publish an announcement. Engagement reads the sessions students actually completed.
               </p>
               <div className="hero__actions">
                 <Link className="btn btn--primary" to="/teacher-login">
@@ -255,8 +255,8 @@ export default function Landing() {
               />
             </figure>
             <div>
-              <h2>Practise here, then sit the drive.</h2>
-              <p className="lead">Students and teachers use the same college rooms, from the first question to the interview report.</p>
+              <h2>Practise here, then take the drive.</h2>
+              <p className="lead">Students and teachers use PrepPilot from the first practice question to the interview report.</p>
               <div className="hero__actions">
                 <Link className="btn btn--primary" to="/student-login">
                   Student login

@@ -166,7 +166,7 @@ export default function Sitting({ type, title, mode }) {
         <div className="page-head">
           <h1>{title}</h1>
           <p className="page-lead">
-            {isTest ? "Timed sitting. Submit when you are done." : "Untimed practice. Read the explanation when you want it."}
+            {isTest ? "Timed test. Submit when you are done." : "Untimed practice. Read the explanation when you want it."}
           </p>
         </div>
         <ModeSwitch practiceTo={practiceTo} testTo={testTo} />
@@ -286,7 +286,7 @@ export default function Sitting({ type, title, mode }) {
       </article>
       {isTest ? (
         <p className="page-help">
-          Answers stay on this sitting until you submit. <Link to="/results">Open results</Link>
+          Answers stay on this test until you submit. <Link to="/results">Open results</Link>
         </p>
       ) : null}
     </section>

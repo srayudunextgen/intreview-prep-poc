@@ -2,13 +2,13 @@ import { Link } from "react-router-dom";
 import useCollege from "../../lib/useCollege.js";
 
 const rooms = [
-  ["/aptitude", "Aptitude", "Practice untimed, then sit the timed paper."],
+  ["/aptitude", "Aptitude", "Practice untimed, then take the timed paper."],
   ["/technical", "Technical", "Filter by subject, then take the test."],
-  ["/coding", "Coding", "Run sample cases, then sit the coding test."],
-  ["/hr", "HR", "Write the answer, then sit the HR test."],
+  ["/coding", "Coding", "Run sample cases, then take the coding test."],
+  ["/hr", "HR", "Write the answer, then take the HR test."],
   ["/interview", "Interview", "Camera on. Answer the AI interviewer."],
   ["/skill-gap", "Skill gap", "A baseline that writes the next path."],
-  ["/soft-skills", "Soft skills", "One interview and one writing sitting. Each scores the related parameters."],
+  ["/soft-skills", "Soft skills", "One interview and one writing session. Each scores the related parameters."],
 ];
 
 export default function Dashboard() {
@@ -19,26 +19,26 @@ export default function Dashboard() {
   const weak = college.skillGap?.needsWork?.[0];
   const nextRoom =
     weak === "DSA"
-      ? ["/coding", "Open coding", "/coding/test", "Sit coding test"]
+      ? ["/coding", "Open coding", "/coding/test", "Take coding test"]
       : weak === "Communication"
-        ? ["/hr", "Open HR", "/hr/test", "Sit HR test"]
+        ? ["/hr", "Open HR", "/hr/test", "Take HR test"]
         : weak === "Quantitative"
-          ? ["/aptitude", "Open aptitude", "/aptitude/test", "Sit aptitude test"]
+          ? ["/aptitude", "Open aptitude", "/aptitude/test", "Take aptitude test"]
           : weak
-            ? ["/technical", "Open technical", "/technical/test", "Sit technical test"]
-            : ["/aptitude", "Open aptitude", "/aptitude/test", "Sit aptitude test"];
+            ? ["/technical", "Open technical", "/technical/test", "Take technical test"]
+            : ["/aptitude", "Open aptitude", "/aptitude/test", "Take aptitude test"];
 
   return (
     <section className="page">
       <div className="page-head">
         <h1>Today</h1>
-        <p className="page-lead">Practise one room, sit a test when you want the clock, then take the interview.</p>
+        <p className="page-lead">Practise one room, take a test when you want the clock, then take the interview.</p>
       </div>
 
       <div className="home-grid">
         <article className="card stack">
-          <h2>Next sitting</h2>
-          <p>{path ? `${path.day}: ${path.task}` : "Start with aptitude practice, then sit the aptitude test."}</p>
+          <h2>Next practice</h2>
+          <p>{path ? `${path.day}: ${path.task}` : "Start with aptitude practice, then take the aptitude test."}</p>
           <div className="row-actions">
             <Link className="btn btn--primary" to={nextRoom[0]}>
               {nextRoom[1]}

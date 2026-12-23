@@ -146,19 +146,19 @@ export default function ResumeBuilder() {
           <h3>From your tests</h3>
           {!hasSittings ? (
             <div className="empty">
-              <h2>No sittings yet</h2>
-              <p>Sit a test or the skill-gap baseline. Missed topics will show here as areas to improve.</p>
+              <h2>No results yet</h2>
+              <p>Take a test or the skill-gap baseline. Missed topics will show here as areas to improve.</p>
               <div className="row-actions">
                 <Link className="btn btn--primary" to="/skill-gap">
                   Open skill gap
                 </Link>
                 <Link className="btn btn--quiet" to="/aptitude/test">
-                  Sit aptitude test
+                  Take aptitude test
                 </Link>
               </div>
             </div>
           ) : gaps.length === 0 ? (
-            <p>Your recorded sittings did not flag a weak topic. Keep the role list warm, then sit another test when you want a fresh check.</p>
+            <p>Your recorded results did not flag a weak topic. Keep the role list warm, then take another test when you want a fresh check.</p>
           ) : (
             <ul className="prep-list">
               {gaps.map((gap) => (

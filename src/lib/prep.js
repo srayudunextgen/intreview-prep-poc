@@ -13,7 +13,7 @@ const ROOM_TOPIC = {
 function topicGuide(topic) {
   return (
     prep.topics[topic] || {
-      prepare: `Practise ${topic}, then sit the matching room again.`,
+      prepare: `Practise ${topic}, then take the matching room again.`,
       to: "/skill-gap",
       action: "Open skill gap",
     }

@@ -110,7 +110,7 @@ export default function SoftSkillTest({ mode = "practice" }) {
     return (
       <section className="page page--narrow">
         <div className="page-head">
-          <h1>Sitting not found</h1>
+          <h1>Session not found</h1>
         </div>
         <Link to="/soft-skills">Back to soft skills</Link>
       </section>
@@ -186,8 +186,8 @@ export default function SoftSkillTest({ mode = "practice" }) {
         <div className="page-head">
           <h1>{sitting.title}</h1>
           <p className="page-lead">
-            {isTest ? "Timed sitting. Finish when the last task is done." : "Practice. Check a task when you want the notes."}{" "}
-            One sitting scores every related parameter.
+            {isTest ? "Timed test. Finish when the last task is done." : "Practice. Check a task when you want the notes."}{" "}
+            One session scores every related parameter.
           </p>
         </div>
         <ModeSwitch practiceTo={practiceTo} testTo={testTo} />
@@ -291,11 +291,11 @@ export default function SoftSkillTest({ mode = "practice" }) {
               </button>
             ) : (
               <button type="button" className="btn btn--primary" onClick={finish} disabled={!answered && item.kind !== "checklist"}>
-                Finish sitting
+                Finish session
               </button>
             )}
           </div>
-          <p className="page-help">A finished sitting stores each related parameter on Results.</p>
+          <p className="page-help">A finished session stores each related parameter on Results.</p>
         </article>
       </div>
     </section>

@@ -1,6 +1,6 @@
 {
   "paths": {
-    "DBMS": "Sit five DBMS MCQs, then explain 2NF in your own words.",
+    "DBMS": "Answer five DBMS MCQs, then explain 2NF in your own words.",
     "Communication": "Record one HR answer, then rewrite the first sentence.",
     "DSA": "Solve one coding problem: write the approach before the code.",
     "OS": "Explain deadlock with one example from a lab exercise.",

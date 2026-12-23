@@ -26,7 +26,7 @@ body {
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--color-accent) 22%, transparent);
+  background: color-mix(in oklab, var(--color-secondary) 34%, transparent);
 }
 
 :focus-visible {
@@ -110,19 +110,22 @@ textarea {
   line-height: 1;
 }
 
-.logo img {
-  width: 28px;
-  height: 28px;
+.logo img,
+.logo__mark {
+  width: auto;
+  height: 72px;
   object-fit: contain;
+  flex: none;
 }
 
 .logo--compact {
   font-size: var(--text-lg);
 }
 
-.logo--compact img {
-  width: 24px;
-  height: 24px;
+.logo--compact img,
+.logo--compact .logo__mark {
+  width: auto;
+  height: 56px;
 }
 
 .icon {

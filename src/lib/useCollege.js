@@ -8,10 +8,10 @@ export default function useCollege() {
     function sync() {
       setCollege(readCollege());
     }
-    window.addEventListener("stillroom-college", sync);
+    window.addEventListener("preppilot-college", sync);
     window.addEventListener("storage", sync);
     return () => {
-      window.removeEventListener("stillroom-college", sync);
+      window.removeEventListener("preppilot-college", sync);
       window.removeEventListener("storage", sync);
     };
   }, []);

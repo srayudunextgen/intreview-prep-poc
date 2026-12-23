@@ -1,8 +1,8 @@
 [
   {
     "id": "interview",
-    "title": "Interview sitting",
-    "lead": "Sit one camera interview. The same answers score communication, fluency, presentation, teamwork, readiness, and etiquette.",
+    "title": "Interview session",
+    "lead": "Take one camera interview. The same answers score communication, fluency, presentation, teamwork, readiness, and etiquette.",
     "needsCamera": true,
     "metrics": [
       { "id": "communication-clarity", "parameter": "Communication clarity", "scale": "Low / Medium / High" },
@@ -16,7 +16,7 @@
       {
         "id": "iv-1",
         "kind": "checklist",
-        "prompt": "Before you speak, confirm each point you can actually do in this sitting.",
+        "prompt": "Before you speak, confirm each point you can actually do in this session.",
         "checks": [
           "Camera is at eye level",
           "Face is lit from the front",
@@ -66,7 +66,7 @@
         "prompt": "Topic: A project team is late. How should the group recover this week?",
         "peers": [
           "We should cut the extra screens and finish the core flow first.",
-          "Someone needs to own the daily check-in so work does not sit idle."
+          "Someone needs to own the daily check-in so work does not stay idle."
         ],
         "keywords": ["team", "priority", "because"],
         "metrics": ["teamwork-leadership", "fluency-confidence"]
@@ -84,7 +84,7 @@
         "prompt": "During a classroom mock interview, which action is better?",
         "options": [
           "Look at the floor while answering.",
-          "Look at the lens, sit still, and stop when the answer is done.",
+          "Look at the lens, stay still, and stop when the answer is done.",
           "Turn away to read notes on the desk.",
           "Keep talking after the answer is complete."
         ],
@@ -96,8 +96,8 @@
   },
   {
     "id": "writing",
-    "title": "Writing sitting",
-    "lead": "Sit one written paper. Grammar, vocabulary, email, and a case note are scored from the same sitting.",
+    "title": "Writing session",
+    "lead": "Take one written paper. Grammar, vocabulary, email, and a case note are scored from the same session.",
     "needsCamera": false,
     "metrics": [
       { "id": "grammar-vocabulary", "parameter": "Grammar and vocabulary", "scale": "% Score" },

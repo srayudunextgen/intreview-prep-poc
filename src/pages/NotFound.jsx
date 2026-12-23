@@ -6,7 +6,7 @@ export default function NotFound() {
     <main className="container not-found">
       <Logo to="/landing" />
       <h1>Page not found</h1>
-      <p className="lead">That address is not part of Stillroom. Go back to the landing page or open your dashboard.</p>
+      <p className="lead">That address is not part of PrepPilot. Go back to the landing page or open your dashboard.</p>
       <div className="row-actions">
         <Link className="btn btn--primary" to="/landing">
           Landing
