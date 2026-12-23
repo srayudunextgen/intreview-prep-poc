@@ -20,9 +20,9 @@ const BOOKMARKS = "cip-bookmarks";
 
 export function readBookmarks() {
   try {
-    return JSON.parse(localStorage.getItem(BOOKMARKS) || "null") || ["q-tech-3", "q-code-1"];
+    return JSON.parse(localStorage.getItem(BOOKMARKS) || "null") || [];
   } catch {
-    return ["q-tech-3", "q-code-1"];
+    return [];
   }
 }
 

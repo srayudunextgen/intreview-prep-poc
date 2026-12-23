@@ -1,16 +1,16 @@
 [
   {
     "id": "stu-1",
-    "name": "Sample Student",
-    "email": "student@example.com",
+    "name": "College student",
+    "email": "student@demo.stillroom",
     "group": "CSE-A",
-    "minutesThisWeek": 86,
-    "modulesCompleted": 2
+    "minutesThisWeek": 0,
+    "modulesCompleted": 0
   },
   {
     "id": "stu-2",
-    "name": "Sample Peer",
-    "email": "peer@example.com",
+    "name": "CSE-A classmate",
+    "email": "peer@demo.stillroom",
     "group": "CSE-A",
     "minutesThisWeek": 54,
     "modulesCompleted": 1

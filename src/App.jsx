@@ -1,14 +1,18 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import StudentShell from "./components/StudentShell.jsx";
 import TeacherShell from "./components/TeacherShell.jsx";
 import Auth from "./pages/Auth.jsx";
 import Landing from "./pages/Landing.jsx";
+import NotFound from "./pages/NotFound.jsx";
 import Aptitude from "./pages/student/Practice.jsx";
 import Assigned from "./pages/student/Assigned.jsx";
 import Bookmarks from "./pages/student/Bookmarks.jsx";
 import Coding from "./pages/student/Coding.jsx";
 import StudentDashboard from "./pages/student/Dashboard.jsx";
+import Interview from "./pages/student/Interview.jsx";
 import Resources from "./pages/student/Resources.jsx";
+import Results from "./pages/student/Results.jsx";
 import ResumeBuilder from "./pages/student/ResumeBuilder.jsx";
 import SkillGap from "./pages/student/SkillGap.jsx";
 import VoiceInterview from "./pages/student/VoiceInterview.jsx";
@@ -20,9 +24,19 @@ import Engagement from "./pages/teacher/Engagement.jsx";
 import ManageQuestions from "./pages/teacher/ManageQuestions.jsx";
 import TeacherResources from "./pages/teacher/TeacherResources.jsx";
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 export default function App() {
   return (
-    <Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
       <Route path="/" element={<Navigate to="/landing" replace />} />
       <Route path="/landing" element={<Landing />} />
       <Route path="/student-login" element={<Auth role="student" mode="login" />} />
@@ -31,13 +45,20 @@ export default function App() {
       <Route path="/teacher-signup" element={<Auth role="teacher" mode="signup" />} />
       <Route element={<StudentShell />}>
         <Route path="/student-dashboard" element={<StudentDashboard />} />
-        <Route path="/aptitude" element={<Aptitude type="aptitude" title="Aptitude practice" />} />
-        <Route path="/technical" element={<Aptitude type="technical" title="Technical MCQs" />} />
-        <Route path="/hr" element={<Aptitude type="hr" title="HR practice" />} />
+        <Route path="/aptitude" element={<Aptitude type="aptitude" title="Aptitude" />} />
+        <Route path="/aptitude/test" element={<Aptitude type="aptitude" title="Aptitude" mode="test" />} />
+        <Route path="/technical" element={<Aptitude type="technical" title="Technical" />} />
+        <Route path="/technical/test" element={<Aptitude type="technical" title="Technical" mode="test" />} />
+        <Route path="/hr" element={<Aptitude type="hr" title="HR" />} />
+        <Route path="/hr/test" element={<Aptitude type="hr" title="HR" mode="test" />} />
         <Route path="/coding" element={<Coding />} />
+        <Route path="/coding/test" element={<Coding mode="test" />} />
+        <Route path="/interview" element={<Interview />} />
         <Route path="/voice-interview" element={<VoiceInterview />} />
         <Route path="/resume-builder" element={<ResumeBuilder />} />
         <Route path="/skill-gap" element={<SkillGap />} />
+        <Route path="/results" element={<Results />} />
+        <Route path="/results/:id" element={<Results />} />
         <Route path="/resources" element={<Resources />} />
         <Route path="/bookmarks" element={<Bookmarks />} />
         <Route path="/assigned" element={<Assigned />} />
@@ -51,6 +72,8 @@ export default function App() {
         <Route path="/engagement" element={<Engagement />} />
         <Route path="/teacher-resources" element={<TeacherResources />} />
       </Route>
+      <Route path="*" element={<NotFound />} />
     </Routes>
+    </>
   );
 }

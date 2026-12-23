@@ -2,13 +2,13 @@
   {
     "id": "ann-1",
     "title": "Mock interview hour on Friday",
-    "body": "Bring one project story. We will practise a calm two-minute introduction.",
+    "body": "Bring one project story. We will practise a two-minute introduction on camera.",
     "audience": "CSE-A"
   },
   {
     "id": "ann-2",
     "title": "Resume clinic",
-    "body": "Upload a draft if you want notes on structure. No scoring in the room.",
+    "body": "Bring a draft if you want notes on structure before the coding test.",
     "audience": "All students"
   }
 ]

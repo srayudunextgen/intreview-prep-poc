@@ -1,10 +1,12 @@
 import { useState } from "react";
-import modules from "../../data/modules.json";
+import { updateCollege } from "../../lib/store.js";
+import useCollege from "../../lib/useCollege.js";
 
 export default function AssignModules() {
-  const [rows, setRows] = useState(modules);
+  const college = useCollege();
   const [title, setTitle] = useState("");
   const [group, setGroup] = useState("CSE-A");
+  const [room, setRoom] = useState("aptitude");
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
 
@@ -15,28 +17,34 @@ export default function AssignModules() {
       setStatus("");
       return;
     }
-    setRows((all) => [
+    const questionIds = college.questions.filter((q) => q.type === room).slice(0, 5).map((q) => q.id);
+    updateCollege((all) => ({
       ...all,
-      { id: `mod-${all.length + 1}`, title: title.trim(), group: group.trim() || "CSE-A", due: "This week", questionIds: [] },
-    ]);
+      modules: [
+        ...all.modules,
+        {
+          id: `mod-${Date.now()}`,
+          title: title.trim(),
+          group: group.trim() || "CSE-A",
+          room,
+          due: "This week",
+          questionIds,
+        },
+      ],
+    }));
     setTitle("");
     setError("");
-    setStatus(
-      "Assigned on this page. Students read assigned modules on Assigned. Leaving the page or refreshing drops this assignment. This demo does not send it to a server, so the student page still shows the sample modules."
-    );
+    setStatus("Assigned. Students will see this module on Assigned.");
   }
 
   return (
-    <section className="teacher-page">
-      <header className="teacher-page__head">
+    <section className="page page--narrow">
+      <div className="page-head">
         <h1>Assign modules</h1>
-        <p className="teacher-lead">
-          A module you assign is the work students open on Assigned. In this demo the assignment stays on this page until
-          you leave it.
-        </p>
-      </header>
+        <p className="page-lead">A module you assign is the work students open on Assigned.</p>
+      </div>
 
-      <form className="teacher-form" onSubmit={onSubmit} noValidate>
+      <form className="card form-grid" onSubmit={onSubmit} noValidate>
         <label>
           Module title
           <input value={title} onChange={(e) => setTitle(e.target.value)} required />
@@ -45,13 +53,20 @@ export default function AssignModules() {
           Group
           <input value={group} onChange={(e) => setGroup(e.target.value)} />
         </label>
+        <label>
+          Room
+          <select value={room} onChange={(e) => setRoom(e.target.value)}>
+            <option value="aptitude">Aptitude</option>
+            <option value="technical">Technical</option>
+          </select>
+        </label>
         {error ? (
-          <p className="teacher-status teacher-status--error" role="alert">
+          <p className="status status--error" role="alert">
             {error}
           </p>
         ) : null}
         {status ? (
-          <p className="teacher-status teacher-status--ok" role="status">
+          <p className="status status--ok" role="status">
             {status}
           </p>
         ) : null}
@@ -60,11 +75,11 @@ export default function AssignModules() {
         </button>
       </form>
 
-      <section className="teacher-block" aria-labelledby="assigned-modules-title">
-        <h2 id="assigned-modules-title">Assigned modules</h2>
-        {rows.length ? (
-          <div className="teacher-table-wrap">
-            <table className="teacher-table">
+      <section className="stack">
+        <h2>Assigned modules</h2>
+        {college.modules.length ? (
+          <div className="table-wrap">
+            <table>
               <thead>
                 <tr>
                   <th>Module</th>
@@ -73,18 +88,18 @@ export default function AssignModules() {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((m) => (
+                {college.modules.map((m) => (
                   <tr key={m.id}>
-                    <td data-label="Module">{m.title}</td>
-                    <td data-label="Group">{m.group}</td>
-                    <td data-label="When">{m.due}</td>
+                    <td>{m.title}</td>
+                    <td>{m.group}</td>
+                    <td>{m.due}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         ) : (
-          <p className="teacher-empty">No modules assigned yet.</p>
+          <p className="page-help">No modules assigned yet.</p>
         )}
       </section>
     </section>

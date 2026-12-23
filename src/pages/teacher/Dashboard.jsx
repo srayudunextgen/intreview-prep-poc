@@ -1,80 +1,75 @@
 import { Link } from "react-router-dom";
-import announcements from "../../data/announcements.json";
-import modules from "../../data/modules.json";
-import Icon from "../../components/Icon.jsx";
-
-const shortcuts = [
-  ["/create-question", "Create a question", "Add a prompt to this session’s bank.", "create"],
-  ["/assign-modules", "Assign a module", "Students read assigned work on Assigned.", "assign"],
-  ["/announcements", "Publish an announcement", "Students read announcements on Assigned.", "announce"],
-  ["/engagement", "See engagement", "Sample minutes and modules completed.", "engagement"],
-];
+import useCollege from "../../lib/useCollege.js";
 
 export default function TeacherDashboard() {
-  const thisWeek = modules.filter((mod) => mod.due === "This week");
-  const latest = announcements[0];
+  const college = useCollege();
+  const thisWeek = college.modules.filter((mod) => mod.due === "This week");
+  const latest = college.announcements[0];
 
   return (
-    <section className="teacher-page">
-      <header className="teacher-page__head">
+    <section className="page">
+      <div className="page-head">
         <h1>This week</h1>
-        <p className="teacher-lead">
-          Assigned modules and announcements are what students read on Assigned. Changes you make stay on that page until
-          you leave it. Nothing is sent to a server.
-        </p>
-      </header>
+        <p className="page-lead">Assigned modules and announcements are what students read on Assigned.</p>
+      </div>
 
-      <div className="teacher-dash">
-        <section className="teacher-panel">
-          <div className="teacher-panel__head">
+      <div className="split">
+        <section className="card stack">
+          <div className="page-toolbar">
             <h2>Modules this week</h2>
             <Link to="/assign-modules">Assign</Link>
           </div>
           {thisWeek.length ? (
-            <ul className="teacher-stack">
-              {thisWeek.map((mod) => (
-                <li key={mod.id}>
-                  <p className="teacher-stack__title">{mod.title}</p>
-                  <p className="teacher-meta">
-                    {mod.group}, {mod.due}
-                  </p>
-                </li>
-              ))}
-            </ul>
+            thisWeek.map((mod) => (
+              <p key={mod.id}>
+                <strong>{mod.title}</strong>
+                <span className="page-meta">
+                  {" "}
+                  {mod.group}, {mod.due}
+                </span>
+              </p>
+            ))
           ) : (
-            <p className="teacher-empty">No modules are due this week. Assign one when the group is ready.</p>
+            <p className="page-help">No modules are due this week.</p>
           )}
         </section>
-
-        <section className="teacher-panel">
-          <div className="teacher-panel__head">
+        <section className="card stack">
+          <div className="page-toolbar">
             <h2>Latest announcement</h2>
             <Link to="/announcements">Announcements</Link>
           </div>
           {latest ? (
-            <div className="teacher-note">
-              <p className="teacher-stack__title">{latest.title}</p>
+            <>
+              <p>
+                <strong>{latest.title}</strong>
+              </p>
               <p>{latest.body}</p>
-              <p className="teacher-meta">{latest.audience}</p>
-            </div>
+            </>
           ) : (
-            <p className="teacher-empty">No announcement yet. Publish one for the group.</p>
+            <p className="page-help">No announcement yet.</p>
           )}
         </section>
       </div>
 
-      <section className="teacher-shortcuts" aria-labelledby="teacher-shortcuts-title">
-        <h2 id="teacher-shortcuts-title">Set the next piece of work</h2>
-        <div className="teacher-shortcut-grid">
-          {shortcuts.map(([to, title, line, icon]) => (
-            <Link key={to} className="teacher-shortcut" to={to}>
-              <Icon name={icon} />
-              <span>
-                <strong>{title}</strong>
-                <span>{line}</span>
-              </span>
-            </Link>
-          ))}
+      <section className="stack">
+        <h2>Set the next piece of work</h2>
+        <div className="room-list">
+          <Link className="room-link" to="/create-question">
+            <h3>Create a question</h3>
+            <p>Add a prompt to the shared bank.</p>
+          </Link>
+          <Link className="room-link" to="/assign-modules">
+            <h3>Assign a module</h3>
+            <p>Students open it on Assigned.</p>
+          </Link>
+          <Link className="room-link" to="/announcements">
+            <h3>Publish an announcement</h3>
+            <p>The class reads it on Home and Assigned.</p>
+          </Link>
+          <Link className="room-link" to="/engagement">
+            <h3>See engagement</h3>
+            <p>Sittings completed and minutes from student results.</p>
+          </Link>
         </div>
       </section>
     </section>

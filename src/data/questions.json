@@ -24,10 +24,80 @@
     "type": "aptitude",
     "category": "Verbal",
     "difficulty": "Beginner",
-    "prompt": "Choose the word closest in meaning to “brief”.",
+    "prompt": "Choose the word closest in meaning to brief.",
     "options": ["Lengthy", "Short", "Harsh", "Vague"],
     "answer": 1,
     "explanation": "Brief means short in time or length."
+  },
+  {
+    "id": "q-apt-4",
+    "type": "aptitude",
+    "category": "Quantitative",
+    "difficulty": "Beginner",
+    "prompt": "If 8 workers finish a job in 6 days, how many days do 12 workers need at the same rate?",
+    "options": ["3", "4", "5", "9"],
+    "answer": 1,
+    "explanation": "Work is 8 × 6 = 48 worker-days. 48 / 12 = 4 days."
+  },
+  {
+    "id": "q-apt-5",
+    "type": "aptitude",
+    "category": "Quantitative",
+    "difficulty": "Intermediate",
+    "prompt": "A shop marks an item 25% above cost and then gives a 10% discount. What is the profit percent?",
+    "options": ["12.5%", "15%", "10%", "22.5%"],
+    "answer": 0,
+    "explanation": "Selling price is 1.25 × 0.9 = 1.125 of cost, so profit is 12.5%."
+  },
+  {
+    "id": "q-apt-6",
+    "type": "aptitude",
+    "category": "Logical",
+    "difficulty": "Beginner",
+    "prompt": "All roses are flowers. Some flowers fade quickly. Which statement must be true?",
+    "options": ["All roses fade quickly", "Some roses fade quickly", "Some flowers are roses", "No rose is a flower"],
+    "answer": 2,
+    "explanation": "If all roses are flowers, then some flowers are roses. The fading claim does not have to apply to roses."
+  },
+  {
+    "id": "q-apt-7",
+    "type": "aptitude",
+    "category": "Logical",
+    "difficulty": "Intermediate",
+    "prompt": "Pointing to a man, Riya said, He is the son of my grandfather’s only son. How is the man related to Riya?",
+    "options": ["Brother", "Cousin", "Uncle", "Father"],
+    "answer": 0,
+    "explanation": "Grandfather’s only son is Riya’s father. His son is Riya’s brother."
+  },
+  {
+    "id": "q-apt-8",
+    "type": "aptitude",
+    "category": "Verbal",
+    "difficulty": "Beginner",
+    "prompt": "Choose the correctly spelled word.",
+    "options": ["Occured", "Occurred", "Ocurred", "Ocured"],
+    "answer": 1,
+    "explanation": "Occurred has two c letters and two r letters."
+  },
+  {
+    "id": "q-apt-9",
+    "type": "aptitude",
+    "category": "Verbal",
+    "difficulty": "Intermediate",
+    "prompt": "The committee could not agree, so the meeting was ____.",
+    "options": ["adjourned", "admired", "advised", "adopted"],
+    "answer": 0,
+    "explanation": "Adjourned means the meeting was paused or closed without a decision."
+  },
+  {
+    "id": "q-apt-10",
+    "type": "aptitude",
+    "category": "Quantitative",
+    "difficulty": "Intermediate",
+    "prompt": "The average of 5 numbers is 18. If one number, 30, is removed, what is the new average?",
+    "options": ["15", "16", "17", "18"],
+    "answer": 0,
+    "explanation": "The five numbers sum to 90. After removing 30 the sum is 60, and 60 / 4 = 15."
   },
   {
     "id": "q-tech-1",
@@ -63,7 +133,7 @@
     "id": "q-tech-4",
     "type": "technical",
     "category": "OS",
-    "difficulty": "Explorer",
+    "difficulty": "Intermediate",
     "prompt": "What is a deadlock?",
     "options": ["A crashed process", "Two processes waiting forever on each other", "A full disk", "A syntax error"],
     "answer": 1,
@@ -84,7 +154,7 @@
     "type": "technical",
     "category": "CN",
     "difficulty": "Intermediate",
-    "prompt": "Which protocol is used to translate domain names to IP addresses?",
+    "prompt": "Which protocol translates domain names to IP addresses?",
     "options": ["HTTP", "FTP", "DNS", "SMTP"],
     "answer": 2,
     "explanation": "DNS maps names such as example.com to IP addresses."
@@ -93,11 +163,81 @@
     "id": "q-tech-7",
     "type": "technical",
     "category": "DSA",
-    "difficulty": "Explorer",
+    "difficulty": "Intermediate",
     "prompt": "What is the average time to search in a balanced binary search tree?",
     "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
     "answer": 1,
     "explanation": "Each comparison discards about half the remaining nodes, so search is O(log n)."
+  },
+  {
+    "id": "q-tech-8",
+    "type": "technical",
+    "category": "Python",
+    "difficulty": "Intermediate",
+    "prompt": "What is the result of bool([]) in Python?",
+    "options": ["True", "False", "None", "Error"],
+    "answer": 1,
+    "explanation": "An empty list is falsy in Python, so bool([]) is False."
+  },
+  {
+    "id": "q-tech-9",
+    "type": "technical",
+    "category": "Java",
+    "difficulty": "Beginner",
+    "prompt": "Which of these is not a primitive type in Java?",
+    "options": ["int", "boolean", "String", "char"],
+    "answer": 2,
+    "explanation": "String is a class. int, boolean, and char are primitives."
+  },
+  {
+    "id": "q-tech-10",
+    "type": "technical",
+    "category": "DBMS",
+    "difficulty": "Beginner",
+    "prompt": "A primary key must be…",
+    "options": ["Nullable", "Unique and not null", "Always text", "Optional"],
+    "answer": 1,
+    "explanation": "A primary key uniquely identifies a row and cannot be null."
+  },
+  {
+    "id": "q-tech-11",
+    "type": "technical",
+    "category": "OS",
+    "difficulty": "Beginner",
+    "prompt": "Which of these is a function of an operating system?",
+    "options": ["Compile Java only", "Manage processes and memory", "Design web pages", "Write SQL queries"],
+    "answer": 1,
+    "explanation": "An operating system manages processes, memory, files, and devices."
+  },
+  {
+    "id": "q-tech-12",
+    "type": "technical",
+    "category": "C",
+    "difficulty": "Intermediate",
+    "prompt": "What does sizeof(char) return in C?",
+    "options": ["2", "4", "1", "8"],
+    "answer": 2,
+    "explanation": "sizeof(char) is 1 byte by definition."
+  },
+  {
+    "id": "q-tech-13",
+    "type": "technical",
+    "category": "CN",
+    "difficulty": "Beginner",
+    "prompt": "HTTP typically uses which port?",
+    "options": ["21", "22", "80", "443"],
+    "answer": 2,
+    "explanation": "HTTP uses port 80. HTTPS uses 443."
+  },
+  {
+    "id": "q-tech-14",
+    "type": "technical",
+    "category": "DSA",
+    "difficulty": "Beginner",
+    "prompt": "Which structure uses FIFO order?",
+    "options": ["Stack", "Queue", "Tree", "Graph"],
+    "answer": 1,
+    "explanation": "A queue is first in, first out. A stack is last in, first out."
   },
   {
     "id": "q-hr-1",
@@ -107,7 +247,63 @@
     "prompt": "Tell me about a time you worked with a difficult teammate.",
     "options": [],
     "answer": null,
-    "explanation": "Name the situation, the action you took, and what you learned. Keep it calm and specific."
+    "rubric": ["situation", "action", "learned"],
+    "explanation": "Name the situation, the action you took, and what you learned. Keep it specific."
+  },
+  {
+    "id": "q-hr-2",
+    "type": "hr",
+    "category": "Behavioural",
+    "difficulty": "Beginner",
+    "prompt": "Why do you want this role?",
+    "options": [],
+    "answer": null,
+    "rubric": ["skill", "role", "learn"],
+    "explanation": "Connect one skill you already have to the work of the role, then say what you want to learn."
+  },
+  {
+    "id": "q-hr-3",
+    "type": "hr",
+    "category": "Behavioural",
+    "difficulty": "Intermediate",
+    "prompt": "Describe a time you missed a deadline. What did you do next?",
+    "options": [],
+    "answer": null,
+    "rubric": ["deadline", "told", "next"],
+    "explanation": "Say what slipped, who you told, and the next step you took. Do not hide the miss."
+  },
+  {
+    "id": "q-hr-4",
+    "type": "hr",
+    "category": "Behavioural",
+    "difficulty": "Beginner",
+    "prompt": "Tell me about a project you are proud of.",
+    "options": [],
+    "answer": null,
+    "rubric": ["project", "part", "result"],
+    "explanation": "Name the project, your part, and one result. Keep the story under two minutes."
+  },
+  {
+    "id": "q-hr-5",
+    "type": "hr",
+    "category": "Behavioural",
+    "difficulty": "Intermediate",
+    "prompt": "How do you handle disagreement in a team?",
+    "options": [],
+    "answer": null,
+    "rubric": ["listen", "example", "decision"],
+    "explanation": "Give one example: what you heard, how the decision was made, and what you did after."
+  },
+  {
+    "id": "q-hr-6",
+    "type": "hr",
+    "category": "Behavioural",
+    "difficulty": "Beginner",
+    "prompt": "Where do you see yourself in three years?",
+    "options": [],
+    "answer": null,
+    "rubric": ["skill", "work", "learn"],
+    "explanation": "Talk about the work you want to be doing and the skill you want to grow, not a job title alone."
   },
   {
     "id": "q-code-1",
@@ -115,8 +311,15 @@
     "category": "DSA",
     "difficulty": "Beginner",
     "prompt": "Return the largest number in a list.",
+    "fnName": "maxOf",
+    "starter": "function maxOf(nums) {\n  \n}",
     "sampleIn": "[3, 9, 2, 9]",
     "sampleOut": "9",
+    "tests": [
+      { "args": [[3, 9, 2, 9]], "expected": 9 },
+      { "args": [[-4, -1, -8]], "expected": -1, "hidden": true },
+      { "args": [[7]], "expected": 7, "hidden": true }
+    ],
     "approach": "Walk the list once and keep the largest value seen so far.",
     "solution": "function maxOf(nums) {\n  let best = nums[0];\n  for (const n of nums) if (n > best) best = n;\n  return best;\n}",
     "explanation": "One pass is enough. You do not need to sort."
@@ -125,13 +328,58 @@
     "id": "q-code-2",
     "type": "coding",
     "category": "DSA",
-    "difficulty": "Intermediate",
+    "difficulty": "Beginner",
     "prompt": "Check if a string is a palindrome, ignoring case.",
+    "fnName": "isPalindrome",
+    "starter": "function isPalindrome(s) {\n  \n}",
     "sampleIn": "Level",
     "sampleOut": "true",
+    "tests": [
+      { "args": ["Level"], "expected": true },
+      { "args": ["Still"], "expected": false, "hidden": true },
+      { "args": ["Noon"], "expected": true, "hidden": true }
+    ],
     "approach": "Compare characters from both ends after lowering the case.",
     "solution": "function isPalindrome(s) {\n  const t = s.toLowerCase();\n  return t === [...t].reverse().join('');\n}",
     "explanation": "A palindrome reads the same forwards and backwards."
+  },
+  {
+    "id": "q-code-3",
+    "type": "coding",
+    "category": "DSA",
+    "difficulty": "Intermediate",
+    "prompt": "Return the count of even numbers in a list.",
+    "fnName": "countEven",
+    "starter": "function countEven(nums) {\n  \n}",
+    "sampleIn": "[1, 2, 3, 4, 6]",
+    "sampleOut": "3",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 6]], "expected": 3 },
+      { "args": [[1, 3, 5]], "expected": 0, "hidden": true },
+      { "args": [[0, 2]], "expected": 2, "hidden": true }
+    ],
+    "approach": "Walk the list and add one whenever the number divides by 2.",
+    "solution": "function countEven(nums) {\n  let n = 0;\n  for (const x of nums) if (x % 2 === 0) n += 1;\n  return n;\n}",
+    "explanation": "Zero is even. Count it."
+  },
+  {
+    "id": "q-code-4",
+    "type": "coding",
+    "category": "DSA",
+    "difficulty": "Intermediate",
+    "prompt": "Return the first unique character in a string, or an empty string if none exists.",
+    "fnName": "firstUnique",
+    "starter": "function firstUnique(s) {\n  \n}",
+    "sampleIn": "swiss",
+    "sampleOut": "w",
+    "tests": [
+      { "args": ["swiss"], "expected": "w" },
+      { "args": ["aabb"], "expected": "", "hidden": true },
+      { "args": ["a"], "expected": "a", "hidden": true }
+    ],
+    "approach": "Count each character, then walk the string again and return the first count of 1.",
+    "solution": "function firstUnique(s) {\n  const count = {};\n  for (const ch of s) count[ch] = (count[ch] || 0) + 1;\n  for (const ch of s) if (count[ch] === 1) return ch;\n  return '';\n}",
+    "explanation": "Two passes keep the original order."
   },
   {
     "id": "q-gap-1",
@@ -139,7 +387,7 @@
     "category": "DBMS",
     "difficulty": "Beginner",
     "prompt": "A primary key must be…",
-    "options": ["Nullable", "Unique", "Always text", "Optional"],
+    "options": ["Nullable", "Unique and not null", "Always text", "Optional"],
     "answer": 1,
     "explanation": "A primary key uniquely identifies a row and cannot be null."
   },
@@ -152,5 +400,65 @@
     "options": ["A long story", "The point, then a short example", "An apology", "A memorised paragraph"],
     "answer": 1,
     "explanation": "Lead with the point, then one example. That is easier to follow."
+  },
+  {
+    "id": "q-gap-3",
+    "type": "baseline",
+    "category": "DSA",
+    "difficulty": "Beginner",
+    "prompt": "Which structure uses LIFO order?",
+    "options": ["Queue", "Stack", "Heap only", "Graph"],
+    "answer": 1,
+    "explanation": "A stack is last in, first out."
+  },
+  {
+    "id": "q-gap-4",
+    "type": "baseline",
+    "category": "OS",
+    "difficulty": "Beginner",
+    "prompt": "A deadlock happens when…",
+    "options": ["A process finishes", "Processes wait forever on each other", "The disk is empty", "A file is renamed"],
+    "answer": 1,
+    "explanation": "Deadlock is a cycle of waiting."
+  },
+  {
+    "id": "q-gap-5",
+    "type": "baseline",
+    "category": "Python",
+    "difficulty": "Beginner",
+    "prompt": "Which method adds an item to the end of a Python list?",
+    "options": ["push", "append", "add", "insert0"],
+    "answer": 1,
+    "explanation": "list.append(x) adds x at the end."
+  },
+  {
+    "id": "q-gap-6",
+    "type": "baseline",
+    "category": "CN",
+    "difficulty": "Beginner",
+    "prompt": "DNS is used to…",
+    "options": ["Encrypt mail", "Map names to IP addresses", "Compress images", "Assign MAC addresses"],
+    "answer": 1,
+    "explanation": "DNS maps domain names to IP addresses."
+  },
+  {
+    "id": "q-gap-7",
+    "type": "baseline",
+    "category": "Quantitative",
+    "difficulty": "Beginner",
+    "prompt": "If a car travels 90 km in 1.5 hours, its average speed is…",
+    "options": ["45 km/h", "60 km/h", "75 km/h", "90 km/h"],
+    "answer": 1,
+    "explanation": "90 / 1.5 = 60 km/h."
+  },
+  {
+    "id": "q-gap-8",
+    "type": "baseline",
+    "category": "Communication",
+    "difficulty": "Intermediate",
+    "prompt": "A two-minute project story should include…",
+    "options": ["Every tool you have heard of", "The problem, your part, and the result", "Only the team size", "A list of marks"],
+    "answer": 1,
+    "explanation": "Interviewers listen for the problem, your part, and the result."
   }
 ]

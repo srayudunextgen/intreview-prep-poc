@@ -1,17 +1,22 @@
 import { useState } from "react";
+import { updateCollege } from "../../lib/store.js";
+import useCollege from "../../lib/useCollege.js";
 
 const emptyForm = {
   type: "aptitude",
   category: "Quantitative",
   prompt: "",
   explanation: "",
+  options: "Option A\nOption B\nOption C\nOption D",
+  answer: "0",
 };
 
 export default function CreateQuestion() {
-  const [saved, setSaved] = useState([]);
+  const college = useCollege();
   const [form, setForm] = useState(emptyForm);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
+  const recent = college.questions.filter((q) => String(q.id).startsWith("local-"));
 
   function onSubmit(e) {
     e.preventDefault();
@@ -20,23 +25,32 @@ export default function CreateQuestion() {
       setStatus("");
       return;
     }
-    setSaved((rows) => [...rows, { ...form, prompt: form.prompt.trim(), id: `local-${rows.length + 1}` }]);
+    const options = form.type === "hr" || form.type === "coding" ? [] : form.options.split("\n").map((s) => s.trim()).filter(Boolean);
+    const row = {
+      id: `local-${Date.now()}`,
+      type: form.type,
+      category: form.category.trim() || "General",
+      difficulty: "Beginner",
+      prompt: form.prompt.trim(),
+      explanation: form.explanation.trim() || "Read the question again and write the reason in one sentence.",
+      options,
+      answer: options.length ? Number(form.answer) || 0 : null,
+      rubric: form.type === "hr" ? ["situation", "action", "result"] : undefined,
+    };
+    updateCollege((all) => ({ ...all, questions: [row, ...all.questions] }));
     setForm((f) => ({ ...f, prompt: "", explanation: "" }));
     setError("");
-    setStatus("Added on this page. Leaving the page or refreshing clears questions you add here. Nothing is sent to a server.");
+    setStatus("Added to the shared bank. Students will see it in that room.");
   }
 
   return (
-    <section className="teacher-page">
-      <header className="teacher-page__head">
+    <section className="page page--narrow">
+      <div className="page-head">
         <h1>Create a question</h1>
-        <p className="teacher-lead">
-          Questions you add stay on this page until you leave it. Students practise from the sample bank until a later
-          version connects the two.
-        </p>
-      </header>
+        <p className="page-lead">Questions you add go into the bank students practise from.</p>
+      </div>
 
-      <form className="teacher-form" onSubmit={onSubmit} noValidate>
+      <form className="card form-grid" onSubmit={onSubmit} noValidate>
         <label>
           Type
           <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
@@ -52,41 +66,44 @@ export default function CreateQuestion() {
         </label>
         <label>
           Question
-          <textarea
-            rows={3}
-            value={form.prompt}
-            onChange={(e) => setForm({ ...form, prompt: e.target.value })}
-            required
-          />
+          <textarea rows={3} value={form.prompt} onChange={(e) => setForm({ ...form, prompt: e.target.value })} required />
         </label>
+        {form.type !== "hr" && form.type !== "coding" ? (
+          <>
+            <label>
+              Options, one per line
+              <textarea rows={4} value={form.options} onChange={(e) => setForm({ ...form, options: e.target.value })} />
+            </label>
+            <label>
+              Correct option number, starting at 0
+              <input value={form.answer} onChange={(e) => setForm({ ...form, answer: e.target.value })} />
+            </label>
+          </>
+        ) : null}
         <label>
           Explanation
-          <textarea
-            rows={3}
-            value={form.explanation}
-            onChange={(e) => setForm({ ...form, explanation: e.target.value })}
-          />
+          <textarea rows={3} value={form.explanation} onChange={(e) => setForm({ ...form, explanation: e.target.value })} />
         </label>
         {error ? (
-          <p className="teacher-status teacher-status--error" role="alert">
+          <p className="status status--error" role="alert">
             {error}
           </p>
         ) : null}
         {status ? (
-          <p className="teacher-status teacher-status--ok" role="status">
+          <p className="status status--ok" role="status">
             {status}
           </p>
         ) : null}
         <button className="btn btn--primary" type="submit">
-          Add to this session
+          Add to bank
         </button>
       </form>
 
-      <section className="teacher-block" aria-labelledby="session-questions-title">
-        <h2 id="session-questions-title">Added in this session</h2>
-        {saved.length ? (
-          <div className="teacher-table-wrap">
-            <table className="teacher-table">
+      <section className="stack">
+        <h2>Added from this browser</h2>
+        {recent.length ? (
+          <div className="table-wrap">
+            <table>
               <thead>
                 <tr>
                   <th>Type</th>
@@ -95,18 +112,18 @@ export default function CreateQuestion() {
                 </tr>
               </thead>
               <tbody>
-                {saved.map((row) => (
+                {recent.map((row) => (
                   <tr key={row.id}>
-                    <td data-label="Type">{row.type}</td>
-                    <td data-label="Category">{row.category}</td>
-                    <td data-label="Question">{row.prompt}</td>
+                    <td>{row.type}</td>
+                    <td>{row.category}</td>
+                    <td>{row.prompt}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         ) : (
-          <p className="teacher-empty">Nothing added in this session yet.</p>
+          <p className="page-help">Nothing added from this browser yet.</p>
         )}
       </section>
     </section>

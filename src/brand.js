@@ -1,8 +1,8 @@
 export const BRAND = {
   name: "Stillroom",
   formerName: "CampusInterviewPrep",
-  tagline: "No pressure. Just learning.",
-  line: "Practise the interview. Keep the nerves outside the room.",
+  tagline: "Practise, sit the test, then take the interview.",
+  line: "Placement preparation for college students and teachers.",
   mark: "/brand/stillroom-mark.png",
-  room: "/images/stillroom-quiet-room.jpg",
+  contact: "Training and Placement Office, college campus",
 };

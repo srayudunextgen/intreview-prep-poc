@@ -1,6 +1,6 @@
-# CampusInterviewPrep
+# Stillroom
 
-Frontend-only demo for college students practising placements and teachers managing training content.
+Placement preparation for college students and teachers. Students practise each room, sit a timed test, and take an AI video interview. Teachers keep the question bank, assigned modules, and announcements.
 
 ## Run
 
@@ -11,9 +11,9 @@ npm run dev
 
 Open `http://localhost:5173/landing`.
 
-Demo login accepts any email and a password of four or more characters. Session data stays in the browser.
+College account shortcut: `student@demo.stillroom` or `teacher@demo.stillroom`, password `demo`. Session and college data stay in the browser.
 
 ## Roles
 
-- Student: aptitude, technical MCQs, HR, coding, voice interview simulation, resume ATS simulation, skill-gap path, guides, bookmarks, assigned modules
-- Teacher: create and manage questions, assign modules, announcements, engagement sample rows, resource file list
+- Student: aptitude, technical, HR, coding, AI video interview, resume, skill gap, results, guides, bookmarks, assigned work
+- Teacher: create and manage questions, assign modules, announcements, engagement, resource list

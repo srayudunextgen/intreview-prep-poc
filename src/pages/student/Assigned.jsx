@@ -1,59 +1,52 @@
 import { Link } from "react-router-dom";
-import announcements from "../../data/announcements.json";
-import modules from "../../data/modules.json";
+import useCollege from "../../lib/useCollege.js";
 
 const moduleLinks = {
-  "mod-1": ["/aptitude", "Open aptitude"],
-  "mod-2": ["/technical", "Open technical"],
+  aptitude: ["/aptitude", "Open aptitude"],
+  technical: ["/technical", "Open technical"],
 };
 
 export default function Assigned() {
+  const college = useCollege();
+
   return (
-    <section className="student-page student-assigned">
-      <div className="student-head">
+    <section className="page">
+      <div className="page-head">
         <h1>Assigned work</h1>
-        <p className="student-lead">Modules and notes from your teachers. Sample assignments in this demo.</p>
+        <p className="page-lead">Modules and notes from your teachers.</p>
       </div>
 
-      <section className="student-panel" aria-labelledby="assigned-modules">
-        <h2 id="assigned-modules">Teacher-set modules</h2>
-        {modules.length === 0 ? (
-          <p>No modules are assigned yet. When a teacher sets work, it will appear here.</p>
+      <section className="card stack" aria-labelledby="assigned-modules">
+        <h2 id="assigned-modules">Modules</h2>
+        {college.modules.length === 0 ? (
+          <p>No modules are assigned yet.</p>
         ) : (
-          modules.map((m) => {
-            const dest = moduleLinks[m.id];
+          college.modules.map((m) => {
+            const dest = m.room ? moduleLinks[m.room] : moduleLinks.aptitude;
             return (
-              <article key={m.id} className="student-mod">
+              <article key={m.id}>
                 <h3>{m.title}</h3>
-                <p className="student-meta">
-                  {m.group}, due {m.due.toLowerCase()}
+                <p className="page-meta">
+                  {m.group}, due {String(m.due).toLowerCase()}
                 </p>
-                <p className="student-help">{m.questionIds.length} questions in this set.</p>
-                {dest ? (
-                  <Link className="student-text-link" to={dest[0]}>
-                    {dest[1]}
-                  </Link>
-                ) : (
-                  <Link className="student-text-link" to="/student-dashboard">
-                    Back to home
-                  </Link>
-                )}
+                <p className="page-help">{m.questionIds.length} questions in this set.</p>
+                <Link to={dest[0]}>{dest[1]}</Link>
               </article>
             );
           })
         )}
       </section>
 
-      <section className="student-panel" aria-labelledby="assigned-notes">
+      <section className="card stack" aria-labelledby="assigned-notes">
         <h2 id="assigned-notes">Announcements</h2>
-        {announcements.length === 0 ? (
+        {college.announcements.length === 0 ? (
           <p>No announcements yet.</p>
         ) : (
-          announcements.map((a) => (
-            <article key={a.id} className="student-announce">
+          college.announcements.map((a) => (
+            <article key={a.id}>
               <h3>{a.title}</h3>
               <p>{a.body}</p>
-              <p className="student-meta">{a.audience}</p>
+              <p className="page-meta">{a.audience}</p>
             </article>
           ))
         )}

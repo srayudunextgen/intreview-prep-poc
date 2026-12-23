@@ -1,100 +1,96 @@
 import { Link } from "react-router-dom";
-import Icon from "../../components/Icon.jsx";
-import announcements from "../../data/announcements.json";
-import modules from "../../data/modules.json";
-import gaps from "../../data/skillgaps.json";
+import useCollege from "../../lib/useCollege.js";
 
-const entries = [
-  ["/aptitude", "Aptitude practice", "One question, then the explanation.", "aptitude"],
-  ["/technical", "Technical MCQs", "C, Java, Python, DBMS, OS, CN, DSA.", "technical"],
-  ["/coding", "Coding challenges", "Write the approach before the solution.", "coding"],
-  ["/voice-interview", "Voice interview", "Speak, then read calm notes.", "voice"],
-  ["/resume-builder", "Resume and ATS", "Edit a draft and see keyword tips.", "resume"],
-  ["/skill-gap", "Skill gap", "A baseline, then a daily path.", "skill"],
+const rooms = [
+  ["/aptitude", "Aptitude", "Practice untimed, then sit the timed paper."],
+  ["/technical", "Technical", "Filter by subject, then take the test."],
+  ["/coding", "Coding", "Run sample cases, then sit the coding test."],
+  ["/hr", "HR", "Write the answer, then sit the HR test."],
+  ["/interview", "Interview", "Camera on. Answer the AI interviewer."],
+  ["/skill-gap", "Skill gap", "A baseline that writes the next path."],
 ];
 
-const moduleLinks = {
-  "mod-1": "/aptitude",
-  "mod-2": "/technical",
-};
-
 export default function Dashboard() {
-  const today = gaps.dailyPath[0];
+  const college = useCollege();
+  const lastInterview = college.attempts.find((row) => row.kind === "interview");
+  const lastTest = college.attempts.find((row) => row.kind === "test");
+  const path = college.skillGap?.dailyPath?.[0];
+  const weak = college.skillGap?.needsWork?.[0];
+  const nextRoom =
+    weak === "DSA"
+      ? ["/coding", "Open coding", "/coding/test", "Sit coding test"]
+      : weak === "Communication"
+        ? ["/hr", "Open HR", "/hr/test", "Sit HR test"]
+        : weak === "Quantitative"
+          ? ["/aptitude", "Open aptitude", "/aptitude/test", "Sit aptitude test"]
+          : weak
+            ? ["/technical", "Open technical", "/technical/test", "Sit technical test"]
+            : ["/aptitude", "Open aptitude", "/aptitude/test", "Sit aptitude test"];
 
   return (
-    <section className="student-home">
-      <div className="student-head">
-        <h1>Today’s practice</h1>
-        <p className="student-lead">A short path, assigned work, and one sitting at a time.</p>
+    <section className="page">
+      <div className="page-head">
+        <h1>Today</h1>
+        <p className="page-lead">Practise one room, sit a test when you want the clock, then take the interview.</p>
       </div>
 
-      <article className="student-path">
-        <h2>Today’s path</h2>
-        <p>
-          {today.day}: {today.task}
-        </p>
-        <p className="student-help">Sample path from the skill-gap notes in this demo.</p>
-        <Link className="btn btn--primary student-path__go" to="/technical">
-          Start technical MCQs
-        </Link>
-      </article>
+      <div className="home-grid">
+        <article className="card stack">
+          <h2>Next sitting</h2>
+          <p>{path ? `${path.day}: ${path.task}` : "Start with aptitude practice, then sit the aptitude test."}</p>
+          <div className="row-actions">
+            <Link className="btn btn--primary" to={nextRoom[0]}>
+              {nextRoom[1]}
+            </Link>
+            <Link className="btn btn--quiet" to={nextRoom[2]}>
+              {nextRoom[3]}
+            </Link>
+          </div>
+        </article>
+        <article className="card stack">
+          <h2>Last scores</h2>
+          <p>Test: {lastTest ? lastTest.score : "None yet"}</p>
+          <p>Interview: {lastInterview ? lastInterview.score : "None yet"}</p>
+          <Link to="/results">Open results</Link>
+        </article>
+      </div>
 
-      <div className="student-split">
-        <section className="student-panel" aria-labelledby="dash-assigned">
+      <div className="split">
+        <section className="card stack" aria-labelledby="dash-assigned">
           <h2 id="dash-assigned">Assigned modules</h2>
-          {modules.length === 0 ? (
+          {college.modules.length === 0 ? (
             <p>No modules are assigned yet.</p>
           ) : (
-            <ul className="student-list">
-              {modules.map((m) => (
-                <li key={m.id}>
-                  <strong>{m.title}</strong>
-                  <span className="student-meta">
-                    {m.group}, {m.due}
-                  </span>
-                  <Link className="student-text-link" to={moduleLinks[m.id] || "/assigned"}>
-                    Open this sitting
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            college.modules.map((m) => (
+              <p key={m.id}>
+                <strong>{m.title}</strong>
+                <span className="page-meta">
+                  {" "}
+                  {m.group}, {m.due}
+                </span>
+              </p>
+            ))
           )}
-          <Link className="student-text-link" to="/assigned">
-            See assigned work
-          </Link>
+          <Link to="/assigned">See assigned work</Link>
         </section>
-
-        <section className="student-panel" aria-labelledby="dash-notes">
+        <section className="card stack" aria-labelledby="dash-notes">
           <h2 id="dash-notes">Announcements</h2>
-          {announcements.length === 0 ? (
-            <p>No announcements yet.</p>
-          ) : (
-            <ul className="student-notes">
-              {announcements.map((a) => (
-                <li key={a.id}>
-                  <strong>{a.title}</strong>
-                  <span>{a.body}</span>
-                  <span className="student-meta">{a.audience}</span>
-                </li>
-              ))}
-            </ul>
-          )}
+          {college.announcements.slice(0, 3).map((a) => (
+            <p key={a.id}>
+              <strong>{a.title}</strong>
+              <span> {a.body}</span>
+            </p>
+          ))}
         </section>
       </div>
 
-      <section aria-labelledby="dash-practise">
-        <div className="student-head">
-          <h2 id="dash-practise">Practise</h2>
-          <p className="student-help">Pick one room. Finish it, then stop if you want.</p>
-        </div>
-        <div className="student-entries">
-          {entries.map(([to, title, line, icon]) => (
-            <Link key={to} className="student-entry" to={to}>
-              <Icon name={icon} size={22} />
-              <span>
-                <h3>{title}</h3>
-                <p>{line}</p>
-              </span>
+      <section className="stack" aria-labelledby="dash-rooms">
+        <h2 id="dash-rooms">Rooms</h2>
+        <div className="room-list">
+          {rooms.map(([to, title, line]) => (
+            <Link key={to} className="room-link" to={to}>
+              <h3>{title}</h3>
+              <p>{line}</p>
             </Link>
           ))}
         </div>

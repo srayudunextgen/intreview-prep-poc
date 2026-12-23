@@ -1,10 +1,7 @@
-import { useMemo, useState } from "react";
-
-const tips = [
-  "Name the tools you actually used.",
-  "Start each project line with a verb.",
-  "Keep education and skills easy to scan.",
-];
+import { useMemo } from "react";
+import { scoreResume } from "../../lib/score.js";
+import { updateCollege } from "../../lib/store.js";
+import useCollege from "../../lib/useCollege.js";
 
 const fields = [
   ["name", "Name", "input"],
@@ -15,36 +12,22 @@ const fields = [
 ];
 
 export default function ResumeBuilder() {
-  const [resume, setResume] = useState({
-    name: "Sample Student",
-    summary: "Final-year student practising interviews.",
-    education: "B.E. Computer Science",
-    skills: "Python, SQL, communication",
-    project: "Campus event app with a schedule screen",
-  });
-
-  const score = useMemo(() => {
-    const blob = Object.values(resume).join(" ").toLowerCase();
-    let n = 40;
-    if (blob.includes("python") || blob.includes("sql")) n += 15;
-    if (blob.includes("project") || blob.includes("app")) n += 15;
-    if (resume.summary.length > 40) n += 10;
-    if (resume.skills.split(",").length >= 3) n += 10;
-    return Math.min(n, 92);
-  }, [resume]);
+  const college = useCollege();
+  const resume = college.resume;
+  const report = useMemo(() => scoreResume(resume), [resume]);
 
   function set(key, value) {
-    setResume((r) => ({ ...r, [key]: value }));
+    updateCollege((all) => ({ ...all, resume: { ...all.resume, [key]: value } }));
   }
 
   return (
-    <section className="student-page student-page--wide resume">
-      <div className="student-head">
-        <h1>Resume builder</h1>
-        <p className="student-lead">Edit the sections. The ATS figure is a local simulation, not a hiring decision.</p>
+    <section className="page">
+      <div className="page-head">
+        <h1>Resume</h1>
+        <p className="page-lead">Edit the sections. The checklist scores structure, not a hiring decision.</p>
       </div>
-      <div className="student-resume resume__grid">
-        <form className="q-card" onSubmit={(e) => e.preventDefault()}>
+      <div className="resume-grid">
+        <form className="card form-grid" onSubmit={(e) => e.preventDefault()}>
           {fields.map(([key, label, kind]) => (
             <label key={key}>
               {label}
@@ -56,13 +39,15 @@ export default function ResumeBuilder() {
             </label>
           ))}
         </form>
-        <aside className="q-card student-ats">
-          <h2>ATS simulation</h2>
-          <p className="figure">{score}</p>
-          <p className="student-help">This number only reflects keyword coverage in this draft.</p>
-          <ul className="plain-list">
-            {tips.map((t) => (
-              <li key={t}>{t}</li>
+        <aside className="card stack">
+          <h2>Checklist</h2>
+          <p className="figure">{report.score}</p>
+          <ul className="check-list">
+            {report.checks.map((check) => (
+              <li key={check.id}>
+                <span>{check.ok ? "Met" : "Open"}</span>
+                <span>{check.label}</span>
+              </li>
             ))}
           </ul>
         </aside>

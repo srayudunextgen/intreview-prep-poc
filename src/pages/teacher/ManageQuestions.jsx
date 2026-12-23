@@ -1,28 +1,26 @@
 import { useState } from "react";
-import questions from "../../data/questions.json";
+import { updateCollege } from "../../lib/store.js";
+import useCollege from "../../lib/useCollege.js";
 
 export default function ManageQuestions() {
-  const [rows, setRows] = useState(questions);
+  const college = useCollege();
   const [filter, setFilter] = useState("all");
   const [status, setStatus] = useState("");
-  const shown = filter === "all" ? rows : rows.filter((q) => q.type === filter);
+  const shown = filter === "all" ? college.questions : college.questions.filter((q) => q.type === filter);
 
   function removeQuestion(id) {
-    setRows((all) => all.filter((row) => row.id !== id));
-    setStatus("Removed on this page. Leaving the page or refreshing restores the sample bank. Nothing is sent to a server.");
+    updateCollege((all) => ({ ...all, questions: all.questions.filter((row) => row.id !== id) }));
+    setStatus("Removed from the shared bank.");
   }
 
   return (
-    <section className="teacher-page">
-      <header className="teacher-page__head">
+    <section className="page">
+      <div className="page-head">
         <h1>Manage questions</h1>
-        <p className="teacher-lead">
-          Filter the sample bank and remove a row for this session. Students still practise the original sample set in
-          this demo.
-        </p>
-      </header>
+        <p className="page-lead">Filter the bank and remove a row. Students practise the remaining set.</p>
+      </div>
 
-      <div className="teacher-toolbar">
+      <div className="page-toolbar">
         <label>
           Type
           <select value={filter} onChange={(e) => setFilter(e.target.value)}>
@@ -31,20 +29,21 @@ export default function ManageQuestions() {
             <option value="technical">Technical</option>
             <option value="hr">HR</option>
             <option value="coding">Coding</option>
+            <option value="baseline">Baseline</option>
           </select>
         </label>
-        <p className="teacher-meta">{shown.length} shown</p>
+        <p className="page-meta">{shown.length} shown</p>
       </div>
 
       {status ? (
-        <p className="teacher-status teacher-status--ok" role="status">
+        <p className="status status--ok" role="status">
           {status}
         </p>
       ) : null}
 
       {shown.length ? (
-        <div className="teacher-table-wrap">
-          <table className="teacher-table">
+        <div className="table-wrap">
+          <table>
             <thead>
               <tr>
                 <th>Question</th>
@@ -56,10 +55,10 @@ export default function ManageQuestions() {
             <tbody>
               {shown.map((q) => (
                 <tr key={q.id}>
-                  <td data-label="Question">{q.prompt}</td>
-                  <td data-label="Category">{q.category}</td>
-                  <td data-label="Type">{q.type}</td>
-                  <td data-label="Action">
+                  <td>{q.prompt}</td>
+                  <td>{q.category}</td>
+                  <td>{q.type}</td>
+                  <td>
                     <button type="button" className="btn btn--quiet" onClick={() => removeQuestion(q.id)}>
                       Remove
                     </button>
@@ -70,11 +69,7 @@ export default function ManageQuestions() {
           </table>
         </div>
       ) : (
-        <p className="teacher-empty">
-          {rows.length === 0
-            ? "The bank is empty in this session. Refresh the page to restore the sample questions."
-            : "No questions match this type."}
-        </p>
+        <p className="empty">No questions match this type.</p>
       )}
     </section>
   );

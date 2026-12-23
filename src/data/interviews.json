@@ -1,0 +1,80 @@
+{
+  "hr": [
+    {
+      "id": "iv-hr-1",
+      "prompt": "Tell me about yourself in under two minutes.",
+      "keywords": ["student", "project", "skill"],
+      "followUp": "Which part of that work would you want to do in this role?"
+    },
+    {
+      "id": "iv-hr-2",
+      "prompt": "Tell me about a project you are proud of.",
+      "keywords": ["project", "built", "result"],
+      "followUp": "What would you do differently next time?"
+    },
+    {
+      "id": "iv-hr-3",
+      "prompt": "Describe a time you learned something quickly.",
+      "keywords": ["learned", "because", "used"],
+      "followUp": "How did you check that you had actually learned it?"
+    },
+    {
+      "id": "iv-hr-4",
+      "prompt": "Why do you want this role?",
+      "keywords": ["role", "skill", "learn"],
+      "followUp": "Which skill from your last project would help on day one?"
+    }
+  ],
+  "technical": [
+    {
+      "id": "iv-tech-1",
+      "prompt": "Explain the difference between a process and a thread.",
+      "keywords": ["process", "thread", "memory"],
+      "followUp": "When would you choose threads over separate processes?"
+    },
+    {
+      "id": "iv-tech-2",
+      "prompt": "What is a primary key, and why does a table need one?",
+      "keywords": ["unique", "null", "row"],
+      "followUp": "What happens if two rows share the same primary key?"
+    },
+    {
+      "id": "iv-tech-3",
+      "prompt": "How would you find a cycle in a linked list?",
+      "keywords": ["slow", "fast", "pointer"],
+      "followUp": "What is the time cost of that approach?"
+    },
+    {
+      "id": "iv-tech-4",
+      "prompt": "Walk me through what happens when you type a URL and press enter.",
+      "keywords": ["dns", "http", "browser"],
+      "followUp": "Where does HTTPS change that path?"
+    }
+  ],
+  "mixed": [
+    {
+      "id": "iv-mix-1",
+      "prompt": "Tell me about a project you are proud of.",
+      "keywords": ["project", "part", "result"],
+      "followUp": "Which technical choice in that project would you defend?"
+    },
+    {
+      "id": "iv-mix-2",
+      "prompt": "Explain one data structure you used recently, and why.",
+      "keywords": ["list", "map", "because"],
+      "followUp": "What would break if you used a different structure?"
+    },
+    {
+      "id": "iv-mix-3",
+      "prompt": "Describe a time you disagreed with a teammate.",
+      "keywords": ["listen", "decision", "after"],
+      "followUp": "How did you check that the decision actually worked?"
+    },
+    {
+      "id": "iv-mix-4",
+      "prompt": "Why should we hire you for a campus role?",
+      "keywords": ["skill", "project", "learn"],
+      "followUp": "What do you still need to practise before joining?"
+    }
+  ]
+}

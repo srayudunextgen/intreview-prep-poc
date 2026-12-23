@@ -1,9 +1,11 @@
 {
-  "studentId": "stu-1",
-  "needsWork": ["DBMS", "Spoken structure"],
-  "dailyPath": [
-    { "day": "Today", "task": "Five DBMS MCQs, then read each explanation." },
-    { "day": "Tomorrow", "task": "One HR answer out loud, then rewrite the first sentence." },
-    { "day": "This week", "task": "One coding problem: write the approach before the code." }
-  ]
+  "paths": {
+    "DBMS": "Sit five DBMS MCQs, then explain 2NF in your own words.",
+    "Communication": "Record one HR answer, then rewrite the first sentence.",
+    "DSA": "Solve one coding problem: write the approach before the code.",
+    "OS": "Explain deadlock with one example from a lab exercise.",
+    "Python": "Write three short list operations and run them.",
+    "CN": "Walk through DNS and HTTP in under a minute.",
+    "Quantitative": "Solve five speed, work, and average questions under time."
+  }
 }

@@ -1,20 +1,48 @@
 [
   {
     "id": "g-1",
-    "company": "Sample Systems",
-    "pattern": "Online aptitude, two coding problems, then a technical conversation.",
-    "roadmap": "Revise arrays and SQL, then practise explaining one project."
+    "title": "Campus hiring pattern",
+    "company": "Product and service companies",
+    "summary": "Most campus drives start with aptitude, then coding, then a technical conversation, then HR.",
+    "body": [
+      "Treat the online test as a timed sitting. Practise the same question types first, then sit a full paper without opening the explanation.",
+      "In the coding round, restate the input, write one example, then code. Speak the approach before you type.",
+      "In the technical conversation, define the term, give one example, then say where you used it.",
+      "In HR, keep each answer to one story: situation, action, result."
+    ]
   },
   {
     "id": "g-2",
-    "company": "Sample Analytics",
-    "pattern": "SQL, a case discussion, and a hiring-manager conversation.",
-    "roadmap": "Practise reading a table out loud and stating one insight."
+    "title": "Analytics and SQL roles",
+    "company": "Analytics teams",
+    "summary": "These drives often replace one coding problem with SQL and a short case discussion.",
+    "body": [
+      "Revise SELECT, JOIN, GROUP BY, and WHERE versus HAVING until you can write them without notes.",
+      "When you read a table out loud, name the columns, then state one insight.",
+      "If the case is open-ended, ask one clarifying question, then give a first recommendation."
+    ]
   },
   {
     "id": "g-3",
-    "company": "Soft skills",
-    "pattern": "Introduce yourself, then answer one behavioural question.",
-    "roadmap": "Record a 60-second introduction and listen once for pace."
+    "title": "The interview room",
+    "company": "Any first interview",
+    "summary": "Camera, pace, and a short introduction decide the first two minutes.",
+    "body": [
+      "Sit facing the light. Keep the camera at eye level. Look at the lens when you start the answer.",
+      "Record a 60-second introduction: who you are, one project, and the role you want.",
+      "After each answer, stop. Do not fill the silence with a second, weaker story."
+    ]
+  },
+  {
+    "id": "g-4",
+    "title": "Reading a coding problem",
+    "company": "Coding rounds",
+    "summary": "A calm order lowers panic: input, example, approach, then code.",
+    "body": [
+      "Restate the input and the output in one sentence.",
+      "Write one sample by hand, including an edge case such as an empty list or a single item.",
+      "Say the approach in two sentences before you write the function.",
+      "Run the sample, then one hidden-style case of your own."
+    ]
   }
 ]

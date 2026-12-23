@@ -1,46 +1,83 @@
-import { useState } from "react";
-import questions from "../../data/questions.json";
-import gaps from "../../data/skillgaps.json";
-
-const baseline = questions.filter((q) => q.type === "baseline");
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import paths from "../../data/skillgaps.json";
+import { recordAttempt, updateCollege } from "../../lib/store.js";
+import useCollege from "../../lib/useCollege.js";
 
 export default function SkillGap() {
+  const college = useCollege();
+  const baseline = useMemo(() => college.questions.filter((q) => q.type === "baseline"), [college.questions]);
   const [answers, setAnswers] = useState({});
-  const [done, setDone] = useState(false);
+  const [started] = useState(Date.now());
+  const [done, setDone] = useState(Boolean(college.skillGap));
+  const result = college.skillGap;
 
   if (baseline.length === 0) {
     return (
-      <section className="student-page">
-        <div className="student-head">
-          <h1>Skill-gap analysis</h1>
+      <section className="page">
+        <div className="page-head">
+          <h1>Skill gap</h1>
         </div>
-        <div className="student-empty">
+        <div className="empty">
           <h2>No baseline questions yet</h2>
-          <p>When a short baseline is ready, you can answer it here and read a practice path.</p>
+          <p>When a short baseline is ready, you can answer it here.</p>
         </div>
       </section>
     );
   }
 
+  function submit(e) {
+    e.preventDefault();
+    const byTopic = {};
+    for (const q of baseline) {
+      const topic = q.category;
+      byTopic[topic] ??= { right: 0, total: 0 };
+      byTopic[topic].total += 1;
+      if (answers[q.id] === q.answer) byTopic[topic].right += 1;
+    }
+    const weak = Object.entries(byTopic)
+      .filter(([, row]) => row.right < row.total)
+      .map(([topic]) => topic);
+    const needsWork = weak;
+    const dailyPath = (needsWork.length ? needsWork : ["Communication"]).slice(0, 3).map((topic, i) => ({
+      day: i === 0 ? "Today" : i === 1 ? "Tomorrow" : "This week",
+      task: needsWork.length
+        ? paths.paths[topic] || `Practise ${topic}.`
+        : "Keep aptitude and technical practice warm. Sit a test when you want the clock.",
+    }));
+    const skillGap = { needsWork, dailyPath, byTopic };
+    updateCollege((all) => ({ ...all, skillGap }));
+    recordAttempt({
+      kind: "practice",
+      room: "skill-gap",
+      title: "Skill-gap baseline",
+      score: Math.round(
+        (baseline.filter((q) => answers[q.id] === q.answer).length / baseline.length) * 100
+      ),
+      max: 100,
+      seconds: Math.round((Date.now() - started) / 1000),
+      detail: baseline.map((q) => ({
+        id: q.id,
+        prompt: q.prompt,
+        answer: answers[q.id] == null ? "No answer" : q.options[answers[q.id]],
+        ok: answers[q.id] === q.answer,
+        explanation: q.explanation,
+      })),
+    });
+    setDone(true);
+  }
+
   return (
-    <section className="student-page">
-      <div className="student-head">
-        <h1>Skill-gap analysis</h1>
-        <p className="student-lead">A short baseline. The result names areas to practise, not a rank.</p>
+    <section className="page page--narrow">
+      <div className="page-head">
+        <h1>Skill gap</h1>
+        <p className="page-lead">Answer the baseline. The path follows the topics you missed.</p>
       </div>
-      {!done ? (
-        <form
-          className="q-card student-baseline"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setDone(true);
-          }}
-        >
-          <p className="student-help">
-            {baseline.length} sample questions. Answer what you can, then open the path.
-          </p>
+      {!done || !result ? (
+        <form className="card sitting" onSubmit={submit}>
+          <p className="page-help">{baseline.length} questions. Answer each one, then open the path.</p>
           {baseline.map((q, n) => (
-            <fieldset key={q.id}>
+            <fieldset key={q.id} className="stack">
               <legend>
                 Question {n + 1} of {baseline.length}. {q.prompt}
               </legend>
@@ -62,17 +99,31 @@ export default function SkillGap() {
           </button>
         </form>
       ) : (
-        <div className="q-card student-sitting">
-          <h2>You need improvement in {gaps.needsWork.join(" and ")}</h2>
-          <p className="student-help">Sample path for this demo. Use it as a calm sequence, not a score.</p>
-          <ol className="student-path-list">
-            {gaps.dailyPath.map((d) => (
+        <div className="card sitting">
+          <h2>{result.needsWork.length ? `Practise ${result.needsWork.join(", ")}` : "Baseline is clear"}</h2>
+          <ol className="plain-list">
+            {result.dailyPath.map((d) => (
               <li key={d.day}>
-                <strong>{d.day}</strong>
-                <span>{d.task}</span>
+                <strong>{d.day}.</strong> {d.task}
               </li>
             ))}
           </ol>
+          <div className="row-actions">
+            <Link className="btn btn--primary" to="/technical">
+              Open technical practice
+            </Link>
+            <button
+              type="button"
+              className="btn btn--quiet"
+              onClick={() => {
+                updateCollege((all) => ({ ...all, skillGap: null }));
+                setDone(false);
+                setAnswers({});
+              }}
+            >
+              Retake baseline
+            </button>
+          </div>
         </div>
       )}
     </section>

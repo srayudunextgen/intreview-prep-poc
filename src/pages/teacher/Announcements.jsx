@@ -1,8 +1,9 @@
 import { useState } from "react";
-import announcements from "../../data/announcements.json";
+import { updateCollege } from "../../lib/store.js";
+import useCollege from "../../lib/useCollege.js";
 
 export default function Announcements() {
-  const [rows, setRows] = useState(announcements);
+  const college = useCollege();
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [status, setStatus] = useState("");
@@ -15,29 +16,27 @@ export default function Announcements() {
       setStatus("");
       return;
     }
-    setRows((all) => [
-      { id: `ann-${all.length + 1}`, title: title.trim(), body: body.trim(), audience: "CSE-A" },
+    updateCollege((all) => ({
       ...all,
-    ]);
+      announcements: [
+        { id: `ann-${Date.now()}`, title: title.trim(), body: body.trim(), audience: "CSE-A" },
+        ...all.announcements,
+      ],
+    }));
     setTitle("");
     setBody("");
     setError("");
-    setStatus(
-      "Published on this page. Students read announcements on Assigned. Leaving the page or refreshing drops this note. This demo does not send it to a server, so the student page still shows the sample notes."
-    );
+    setStatus("Published. Students will read this on Assigned.");
   }
 
   return (
-    <section className="teacher-page">
-      <header className="teacher-page__head">
+    <section className="page page--narrow">
+      <div className="page-head">
         <h1>Announcements</h1>
-        <p className="teacher-lead">
-          An announcement you publish is what students read on Assigned. In this demo it stays on this page until you
-          leave it.
-        </p>
-      </header>
+        <p className="page-lead">An announcement you publish is what students read on Assigned.</p>
+      </div>
 
-      <form className="teacher-form" onSubmit={onSubmit} noValidate>
+      <form className="card form-grid" onSubmit={onSubmit} noValidate>
         <label>
           Title
           <input value={title} onChange={(e) => setTitle(e.target.value)} required />
@@ -47,12 +46,12 @@ export default function Announcements() {
           <textarea rows={3} value={body} onChange={(e) => setBody(e.target.value)} required />
         </label>
         {error ? (
-          <p className="teacher-status teacher-status--error" role="alert">
+          <p className="status status--error" role="alert">
             {error}
           </p>
         ) : null}
         {status ? (
-          <p className="teacher-status teacher-status--ok" role="status">
+          <p className="status status--ok" role="status">
             {status}
           </p>
         ) : null}
@@ -61,20 +60,18 @@ export default function Announcements() {
         </button>
       </form>
 
-      <section className="teacher-block" aria-labelledby="published-notes-title">
-        <h2 id="published-notes-title">Published notes</h2>
-        {rows.length ? (
-          <ul className="teacher-stack">
-            {rows.map((a) => (
-              <li key={a.id}>
-                <p className="teacher-stack__title">{a.title}</p>
-                <p>{a.body}</p>
-                <p className="teacher-meta">{a.audience}</p>
-              </li>
-            ))}
-          </ul>
+      <section className="stack">
+        <h2>Published notes</h2>
+        {college.announcements.length ? (
+          college.announcements.map((a) => (
+            <article className="card" key={a.id}>
+              <h3>{a.title}</h3>
+              <p>{a.body}</p>
+              <p className="page-meta">{a.audience}</p>
+            </article>
+          ))
         ) : (
-          <p className="teacher-empty">No announcements published yet.</p>
+          <p className="page-help">No announcements published yet.</p>
         )}
       </section>
     </section>
